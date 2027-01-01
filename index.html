@@ -2,65 +2,90 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Hoop City Basketball — Animation Test</title>
+<title>Hoop City Basketball</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#10151d;color:#f4f6fa;font:14px system-ui,sans-serif;overflow:hidden}
-#hud{position:fixed;z-index:2;inset:12px 12px auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
-button{pointer-events:auto;border:1px solid #526174;background:#202b39;color:white;border-radius:9px;padding:9px 12px;font-weight:600}
-button:active{background:#365477}#title{font-weight:800;font-size:17px;margin-right:8px}#status{background:#172331dd;border:1px solid #405168;padding:8px 10px;border-radius:8px}
-#hint{position:fixed;bottom:10px;left:10px;right:10px;text-align:center;color:#d2d9e2;background:#10151dcc;padding:9px;border-radius:8px;pointer-events:none}
-canvas{display:block}
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;color:#fff;font:14px system-ui,Arial}canvas{display:block;touch-action:none}
+#top{position:fixed;z-index:3;top:env(safe-area-inset-top,8px);left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+.panel{background:#101820dc;border:1px solid #ffffff2c;border-radius:12px;padding:9px 12px;backdrop-filter:blur(8px)}#brand{font-weight:900;letter-spacing:1.2px;font-size:15px}#score{font-size:20px;font-weight:900}#message{font-size:12px;color:#c8d4df;margin-top:2px}
+#controls{position:fixed;z-index:4;inset:auto 0 max(12px,env(safe-area-inset-bottom)) 0;display:flex;justify-content:space-between;align-items:end;padding:0 14px;pointer-events:none}
+#stick{width:128px;height:128px;border-radius:50%;border:2px solid #ffffff75;background:#172b3bbd;position:relative;pointer-events:auto;touch-action:none}
+#nub{position:absolute;width:48px;height:48px;left:38px;top:38px;border-radius:50%;background:#d9e8f2;border:2px solid #fff;opacity:.9;pointer-events:none}
+#actions{display:grid;grid-template-columns:repeat(2, minmax(68px,86px));gap:9px;pointer-events:auto}
+button{border:1px solid #ffffff70;background:#172b3be8;color:white;border-radius:13px;padding:13px 8px;font-weight:800;min-height:48px;touch-action:none}
+button:active{background:#28669b}#shoot{grid-column:span 2;background:#1477ba}#meter{height:8px;background:#ffffff35;border-radius:10px;overflow:hidden;margin-top:7px}#meterfill{height:100%;width:0;background:#f5d34c}
+#help{position:fixed;z-index:3;bottom:154px;left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center;color:#e8f0f5;background:#101820bb;padding:7px 10px;border-radius:9px;font-size:11px;pointer-events:none}
+@media(min-width:800px){#controls{padding:0 28px 20px}#stick{width:145px;height:145px}#nub{left:46px;top:46px}#actions{grid-template-columns:repeat(3,90px)}#shoot{grid-column:auto}#help{bottom:18px}}
 </style>
 </head>
 <body>
-<div id="hud"><span id="title">HOOP CITY • ANIMATION TEST</span><span id="status">Loading Three.js…</span>
-<div id="buttons"></div></div>
-<div id="hint">Tap an animation above. Drag to rotate camera • pinch/scroll to zoom. This is an animation test scene, not the finished basketball game.</div>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
-</script>
+<div id="top"><div class="panel"><div id="brand">HOOP CITY BASKETBALL</div><div id="message">Move to the basket and score.</div></div><div class="panel"><div id="score">0 PTS</div><div id="clock">00:00</div></div></div>
+<div id="help">Move: WASD / left stick · Dribble: move stick + moves · Shoot: hold then release</div>
+<div id="controls"><div id="stick"><div id="nub"></div></div><div id="actions"><button id="cross">CROSS</button><button id="spin">SPIN</button><button id="step">STEP BACK</button><button id="layup">LAYUP</button><button id="shoot">HOLD TO SHOOT<div id="meter"><div id="meterfill"></div></div></button></div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from "three";
-import presets from "./src/animation-presets.json" with { type: "json" };
-import { DribbleAnimationController } from "./src/dribble-animation-controller.js";
-
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x121b27);scene.fog=new THREE.Fog(0x121b27,18,42);
-const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,100);camera.position.set(5.8,4.2,7.5);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;document.body.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xdceaff,0x38404a,2));
-const key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(4,9,5);key.castShadow=true;scene.add(key);
-const court=new THREE.Mesh(new THREE.PlaneGeometry(16,12),new THREE.MeshStandardMaterial({color:0x28533d,roughness:.9}));court.rotation.x=-Math.PI/2;court.receiveShadow=true;scene.add(court);
-const lineMat=new THREE.MeshBasicMaterial({color:0xe8e4d2});
-function line(points){const g=new THREE.BufferGeometry().setFromPoints(points.map(p=>new THREE.Vector3(...p)));scene.add(new THREE.Line(g,lineMat))}
-line([[-7.5,.015,-5.5],[7.5,.015,-5.5],[7.5,.015,5.5],[-7.5,.015,5.5],[-7.5,.015,-5.5]]);
-const circle=new THREE.Mesh(new THREE.TorusGeometry(1.8,.025,8,64),lineMat);circle.rotation.x=Math.PI/2;circle.position.y=.025;scene.add(circle);
+import {DribbleAnimationController} from "./src/dribble-animation-controller.js";
+const $=id=>document.getElementById(id), status=$("message");
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x8bb6d0);scene.fog=new THREE.Fog(0x8bb6d0,28,65);
+const camera=new THREE.PerspectiveCamera(52,innerWidth/innerHeight,.1,120);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xe9f4ff,0x394b3d,2.2));const sun=new THREE.DirectionalLight(0xffffff,2.1);sun.position.set(-5,12,7);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const mat=(color,roughness=.8)=>new THREE.MeshStandardMaterial({color,roughness});
+const court= new THREE.Mesh(new THREE.PlaneGeometry(19,24),mat(0x276044));court.rotation.x=-Math.PI/2;court.position.y=-.04;court.receiveShadow=true;scene.add(court);
+const paint=mat(0x315b86), white=new THREE.LineBasicMaterial({color:0xf4eee0});
+function line(points){scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points.map(p=>new THREE.Vector3(...p))),white))}
+line([[-8.8,.015,-11],[8.8,.015,-11],[8.8,.015,11],[-8.8,.015,11],[-8.8,.015,-11]]);
+line([[-8.8,.02,0],[8.8,.02,0]]);line([[-2.45,.025,11],[2.45,.025,11],[2.45,.025,5],[-2.45,.025,5],[-2.45,.025,11]]);
+const arc=new THREE.Mesh(new THREE.TorusGeometry(6.7,.025,8,90,Math.PI),white);arc.rotation.x=Math.PI/2;arc.position.set(0,.03,9.5);scene.add(arc);
+const key=new THREE.Mesh(new THREE.PlaneGeometry(4.9,5.8),new THREE.MeshBasicMaterial({color:0x3978a0,transparent:true,opacity:.48,side:THREE.DoubleSide}));key.rotation.x=-Math.PI/2;key.position.set(0,.005,8);scene.add(key);
+const hoop=new THREE.Group();hoop.position.set(0,0,-9.1);scene.add(hoop);
+const pole=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,3.8,12),mat(0x28313a));pole.position.set(0,1.9,-.55);pole.castShadow=true;hoop.add(pole);
+const support=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,1.25),mat(0x303942));support.position.set(0,3.45,-.1);hoop.add(support);
+const board=new THREE.Mesh(new THREE.BoxGeometry(1.85,1.12,.09),mat(0xe8edf0));board.position.set(0,3.55,.15);hoop.add(board);
+const boardFrame=new THREE.Mesh(new THREE.BoxGeometry(.62,.42,.025),mat(0xb94c39));boardFrame.position.set(0,3.36,.095);hoop.add(boardFrame);
+const rim=new THREE.Mesh(new THREE.TorusGeometry(.47,.035,10,48),mat(0xe34b32));rim.rotation.x=Math.PI/2;rim.position.set(0,3.05,.72);hoop.add(rim);
+const net=new THREE.Group();for(let i=0;i<12;i++){const a=i*Math.PI/6;const x=Math.cos(a),z=Math.sin(a);const pts=[new THREE.Vector3(x*.44,3.02,.72+z*.44),new THREE.Vector3(x*.25,2.55,.72+z*.25)];const n=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xffffff}));hoop.add(n)}
 const root=new THREE.Group();scene.add(root);
-const skin=new THREE.MeshStandardMaterial({color:0x9b6848,roughness:.8}),jersey=new THREE.MeshStandardMaterial({color:0x1b7ed0,roughness:.65}),shorts=new THREE.MeshStandardMaterial({color:0x182c54}),shoe=new THREE.MeshStandardMaterial({color:0xe8e8e8}),ballMat=new THREE.MeshStandardMaterial({color:0xd87928,roughness:.8});
-function capsule(parent,radius,length,mat,x,y,z){const mesh=new THREE.Mesh(new THREE.CapsuleGeometry(radius,length,4,8),mat);mesh.position.set(x,y,z);mesh.castShadow=true;parent.add(mesh);return mesh}
-const hips=new THREE.Group();hips.position.set(0,.92,0);root.add(hips);
-const pelvis=new THREE.Mesh(new THREE.BoxGeometry(.55,.28,.32),shorts);pelvis.castShadow=true;hips.add(pelvis);
+const skin=mat(0x9a684c), jersey=mat(0x1267a4), shorts=mat(0x152e50), shoes=mat(0xf1f1e9), orange=mat(0xd87928,.6);
+function capsule(parent,r,l,m,x,y,z){const o=new THREE.Mesh(new THREE.CapsuleGeometry(r,l,4,8),m);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o}
+const hips=new THREE.Group();hips.position.set(0,.95,0);root.add(hips);const pelvis=new THREE.Mesh(new THREE.BoxGeometry(.56,.28,.34),shorts);hips.add(pelvis);
 const torso=new THREE.Group();hips.add(torso);capsule(torso,.27,.62,jersey,0,.48,0);
-const head=new THREE.Mesh(new THREE.SphereGeometry(.19,20,16),skin);head.position.set(0,.99,0);head.castShadow=true;torso.add(head);
-const leftArm=new THREE.Group();leftArm.position.set(-.32,.78,0);hips.add(leftArm);capsule(leftArm,.09,.42,skin,0,-.2,0);
-const rightArm=new THREE.Group();rightArm.position.set(.32,.78,0);hips.add(rightArm);capsule(rightArm,.09,.42,skin,0,-.2,0);
-const leftLeg=new THREE.Group();leftLeg.position.set(-.17,-.25,0);hips.add(leftLeg);capsule(leftLeg,.12,.55,shorts,0,-.25,0);capsule(leftLeg,.105,.45,shoe,0,-.68,-.05);
-const rightLeg=new THREE.Group();rightLeg.position.set(.17,-.25,0);hips.add(rightLeg);capsule(rightLeg,.12,.55,shorts,0,-.25,0);capsule(rightLeg,.105,.45,shoe,0,-.68,-.05);
-const ball=new THREE.Mesh(new THREE.SphereGeometry(.16,24,18),ballMat);ball.position.set(.45,.85,-.35);ball.castShadow=true;root.add(ball);
-const seamMat=new THREE.MeshBasicMaterial({color:0x27170e});const seam=new THREE.Mesh(new THREE.TorusGeometry(.16,.008,6,32),seamMat);seam.rotation.y=Math.PI/2;ball.add(seam);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.19,20,16),skin);head.position.set(0,1,0);torso.add(head);
+const leftArm=new THREE.Group();leftArm.position.set(-.34,.76,0);hips.add(leftArm);capsule(leftArm,.09,.43,skin,0,-.2,0);
+const rightArm=new THREE.Group();rightArm.position.set(.34,.76,0);hips.add(rightArm);capsule(rightArm,.09,.43,skin,0,-.2,0);
+const leftLeg=new THREE.Group();leftLeg.position.set(-.17,-.18,0);hips.add(leftLeg);capsule(leftLeg,.12,.5,shorts,0,-.25,0);capsule(leftLeg,.105,.42,shoes,0,-.67,-.05);
+const rightLeg=new THREE.Group();rightLeg.position.set(.17,-.18,0);hips.add(rightLeg);capsule(rightLeg,.12,.5,shorts,0,-.25,0);capsule(rightLeg,.105,.42,shoes,0,-.67,-.05);
+const ball=new THREE.Mesh(new THREE.SphereGeometry(.16,24,18),orange);ball.castShadow=true;root.add(ball);
+for(let i=0;i<3;i++){const seam=new THREE.Mesh(new THREE.TorusGeometry(.16,.008,6,32),mat(0x27170e));seam.rotation.set(i*.9,i*1.1,0);ball.add(seam)}
 const rig={root,hips,torso,ball,leftArm,rightArm,leftLeg,rightLeg};
-const status=document.querySelector("#status");
-const controller=new DribbleAnimationController({rig,onImpulse:()=>{},onBounceImpact:()=>{status.textContent="Bounce impact";},onBallReleased:()=>{status.textContent="Ball release pose";}});
-const buttons=document.querySelector("#buttons");
-const labels={"idle_dribble_right":"Idle","sprint_dribble_right":"Sprint","moving_crossover_right_to_left":"Crossover","moving_behind_the_back_left_to_right":"Behind back","moving_hesi_right":"Hesi","between_the_legs_right_to_left":"Between legs","moving_step_back_right":"Step back","in_and_out_right":"In & out","spin_move_right":"Spin","snatch_back_right":"Snatch back","triple_threat_jab":"Triple threat","jump_shot_right":"Jump shot","fadeaway_shot_right":"Fadeaway","finger_roll_layup_right":"Layup","tomahawk_dunk_right":"Dunk"};
-for(const [name,label] of Object.entries(labels)){const b=document.createElement("button");b.textContent=label;b.onclick=()=>{controller.play(presets.animations[name],{loop:name.startsWith("idle_")||name.startsWith("sprint_")});status.textContent="Playing: "+label;};buttons.appendChild(b);}
-controller.play(presets.animations.idle_dribble_right,{loop:true});status.textContent="Ready — choose a move";
-let dragging=false,lastX=0,lastY=0,theta=.66,phi=1.05,radius=9;
-renderer.domElement.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
-renderer.domElement.addEventListener("pointerup",()=>dragging=false);
-renderer.domElement.addEventListener("pointermove",e=>{if(!dragging)return;theta-=(e.clientX-lastX)*.008;phi=Math.max(.25,Math.min(1.45,phi+(e.clientY-lastY)*.006));lastX=e.clientX;lastY=e.clientY});
-renderer.domElement.addEventListener("wheel",e=>{radius=Math.max(4,Math.min(16,radius+e.deltaY*.008))},{passive:true});
-const clock=new THREE.Clock();
-function animate(){requestAnimationFrame(animate);const dt=clock.getDelta();controller.update(dt);camera.position.set(Math.sin(theta)*radius,2+Math.sin(phi)*radius*.48,Math.cos(theta)*radius);camera.lookAt(0,1.05,0);renderer.render(scene,camera)}
-animate();addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+let controller=null,presets=null,move={x:0,y:0},keys={},score=0,shotCharge=0,charging=false,ballFlight=null,ballHeld=true,elapsed=0,scoredCooldown=0;
+const speed=4.6;root.position.set(0,0,5.5);root.rotation.y=Math.PI;
+function message(s){status.textContent=s}
+fetch("./src/animation-presets.json").then(r=>{if(!r.ok)throw Error("Animation data unavailable");return r.json()}).then(data=>{presets=data;controller=new DribbleAnimationController({rig,onImpulse:imp=>{root.position.x+=imp.x*.06;root.position.z+=imp.z*.06}});play("idle_dribble_right",true);message("Ready. Get to the hoop and score!")}).catch(e=>{console.error(e);message("Could not load animation presets.")});
+function play(name,loop=false){if(controller&&presets?.animations?.[name])controller.play(presets.animations[name],{loop})}
+const animButtons={cross:["moving_crossover_right_to_left",false],spin:["spin_move_right",false],step:["moving_step_back_right",false],layup:["finger_roll_layup_right",false]};
+$("cross").onclick=()=>{play(animButtons.cross[0]);message("Crossover")};$("spin").onclick=()=>{play("spin_move_right");root.rotation.y+=Math.PI*.75;message("Spin move")};$("step").onclick=()=>{play("moving_step_back_right");root.position.z+=.7;message("Step back")};
+$("layup").onclick=()=>{if(!ballFlight){play("finger_roll_layup_right");shoot(true)}};
+function startShot(){if(ballFlight)return;charging=true;shotCharge=0;message("Charging shot…")}
+function releaseShot(){if(!charging)return;charging=false;const quality=shotCharge;shotCharge=0;$("meterfill").style.width="0%";shoot(false,quality)}
+$("shoot").addEventListener("pointerdown",e=>{e.preventDefault();startShot()});$("shoot").addEventListener("pointerup",e=>{e.preventDefault();releaseShot()});$("shoot").addEventListener("pointercancel",releaseShot);$("shoot").addEventListener("lostpointercapture",()=>{if(charging)releaseShot()});
+function shoot(layup=false,quality=.72){if(ballFlight)return;ballHeld=false;play(layup?"finger_roll_layup_right":"jump_shot_right");const start=new THREE.Vector3(root.position.x,1.55,root.position.z-.4);ball.position.copy(start);const target=new THREE.Vector3(0,3.08,-8.35);const distance=start.distanceTo(target);const t=layup?.8:Math.max(.95,Math.min(1.45,distance/10));const g=9.8;const velocity=new THREE.Vector3((target.x-start.x)/t,(target.y-start.y+.5*g*t*t)/t,(target.z-start.z)/t);if(!layup)velocity.y+=Math.max(-.5,Math.min(.7,(quality-.72)*1.8));ballFlight={velocity,elapsed:0,scored:false};message(layup?"Layup attempt!":"Shot in the air!")}
+function updateBall(dt){if(!ballFlight){if(ballHeld){ball.position.set(root.position.x+.43,1.02+Math.abs(Math.sin(elapsed*8))*.13,root.position.z-.38);ball.rotation.x+=dt*2.5}return}ballFlight.elapsed+=dt;ballFlight.velocity.y-=9.8*dt;ball.position.addScaledVector(ballFlight.velocity,dt);ball.rotation.x+=dt*7;
+const p=ball.position;if(!ballFlight.scored&&Math.abs(p.x)<.43&&p.y<3.12&&p.y>2.75&&Math.abs(p.z+8.38)<.35&&ballFlight.velocity.y<0){ballFlight.scored=true;score+=2;$("score").textContent=score+" PTS";message("BUCKET! +2");scoredCooldown=1.1}
+if(p.y<.18||ballFlight.elapsed>3){ballFlight=null;ballHeld=true;ball.position.set(root.position.x+.43,1,root.position.z-.38);if(scoredCooldown<=0)message("Get open and shoot again.");}}
+function inputMove(){let x=move.x,y=move.y;if(keys.KeyA||keys.ArrowLeft)x-=1;if(keys.KeyD||keys.ArrowRight)x+=1;if(keys.KeyW||keys.ArrowUp)y+=1;if(keys.KeyS||keys.ArrowDown)y-=1;const len=Math.hypot(x,y);if(len>1){x/=len;y/=len}return{x,y}}
+addEventListener("keydown",e=>{keys[e.code]=true;if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();if(e.code==="Space"&&!charging)startShot();if(e.code==="KeyJ")play("moving_crossover_right_to_left");if(e.code==="KeyK")play("spin_move_right")});
+addEventListener("keyup",e=>{keys[e.code]=false;if(e.code==="Space")releaseShot()});
+const stick=$("stick"),nub=$("nub");let pointer=null,origin=null;
+stick.addEventListener("pointerdown",e=>{pointer=e.pointerId;origin={x:e.clientX,y:e.clientY};stick.setPointerCapture(pointer);move={x:0,y:0}});
+stick.addEventListener("pointermove",e=>{if(e.pointerId!==pointer)return;const dx=e.clientX-origin.x,dy=e.clientY-origin.y,r=43,l=Math.hypot(dx,dy),s=Math.min(1,r/(l||1));move={x:dx*s/r,y:-dy*s/r};nub.style.transform="translate("+dx*s+"px,"+dy*s+"px)"});
+function endStick(e){if(e.pointerId!==pointer)return;pointer=null;move={x:0,y:0};nub.style.transform=""}
+stick.addEventListener("pointerup",endStick);stick.addEventListener("pointercancel",endStick);
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed+=dt;if(controller)controller.update(dt);if(charging){shotCharge=Math.min(1,shotCharge+dt*.72);$("meterfill").style.width=(shotCharge*100)+"%"}if(scoredCooldown>0)scoredCooldown-=dt;
+const v=inputMove();if(Math.hypot(v.x,v.y)>.08&&!ballFlight){const dir=new THREE.Vector3(v.x,0,-v.y);root.position.addScaledVector(dir,speed*dt);root.rotation.y=Math.atan2(-dir.x,-dir.z);if(controller&&Math.random()<.08)play("sprint_dribble_right",true)}else if(controller&&!charging&&!ballFlight&&Math.random()<.018)play("idle_dribble_right",true);
+root.position.x=THREE.MathUtils.clamp(root.position.x,-8.2,8.2);root.position.z=THREE.MathUtils.clamp(root.position.z,-10.2,10.2);
+updateBall(dt);const target=new THREE.Vector3(root.position.x*.25,2.7,root.position.z+3.2);camera.position.lerp(new THREE.Vector3(root.position.x,5.4,root.position.z+9.5),1-Math.pow(.001,dt));camera.lookAt(target);renderer.render(scene,camera)}
+const clock=new THREE.Clock();camera.position.set(0,5.4,14.5);animate();
+addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script>
 </body></html>
