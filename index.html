@@ -102,7 +102,7 @@ function makeLeg(side){
 }
 const leftLeg=makeLeg(-1),rightLeg=makeLeg(1);
 const rig={root,hips,torso,ball:null,leftArm,rightArm,leftLeg,rightLeg};
-const ball=new THREE.Mesh(new THREE.SphereGeometry(.16,24,18),orange);ball.castShadow=true;scene.add(ball);
+const ball=new THREE.Mesh(new THREE.SphereGeometry(.16,24,18),orange);ball.castShadow=true;scene.add(ball);rig.ball=ball;
 for(let i=0;i<3;i++){const seam=new THREE.Mesh(new THREE.TorusGeometry(.16,.008,6,32),mat(0x27170e));seam.rotation.set(i*.9,i*1.1,0);ball.add(seam)}
 const rig={root,hips,torso,ball,leftArm,rightArm,leftLeg,rightLeg};
 let controller=null,dribbleController=null,presets=null,move={x:0,y:0},keys={},score=0,shotCharge=0,charging=false,ballFlight=null,ballHeld=true,elapsed=0,scoredCooldown=0,currentSpeed=0,bindPoseTimer=.5;
