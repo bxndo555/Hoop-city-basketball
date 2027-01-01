@@ -78,7 +78,7 @@ const leftLeg=makeLeg(-1),rightLeg=makeLeg(1);
 const ball=new THREE.Mesh(new THREE.SphereGeometry(.16,24,18),orange);ball.castShadow=true;scene.add(ball);
 for(let i=0;i<3;i++){const seam=new THREE.Mesh(new THREE.TorusGeometry(.16,.008,6,32),mat(0x27170e));seam.rotation.set(i*.9,i*1.1,0);ball.add(seam)}
 const rig={root,hips,torso,ball,leftArm,rightArm,leftLeg,rightLeg};
-let controller=null,dribbleController=null,presets=null,move={x:0,y:0},keys={},score=0,shotCharge=0,charging=false,ballFlight=null,ballHeld=true,elapsed=0,scoredCooldown=0,currentSpeed=0;
+let controller=null,dribbleController=null,presets=null,move={x:0,y:0},keys={},score=0,shotCharge=0,charging=false,ballFlight=null,ballHeld=true,elapsed=0,scoredCooldown=0,currentSpeed=0,bindPoseTimer=.5;
 const speed=4.6;root.position.set(0,0,5.5);root.rotation.y=Math.PI;
 function message(s){status.textContent=s}
 fetch("./src/animation-presets.json").then(r=>{if(!r.ok)throw Error("Animation data unavailable");return r.json()}).then(data=>{presets=data;controller=new DribbleAnimationController({rig,onImpulse:imp=>{root.position.x+=imp.x*.06;root.position.z+=imp.z*.06}});play("t_pose_bind",false);dribbleController=new DribbleBallController(ball,root);message("New player rig loaded.");message("Ready. Get to the hoop and score!")}).catch(e=>{console.error(e);message("Could not load animation presets.")});
@@ -102,7 +102,7 @@ stick.addEventListener("pointermove",e=>{if(e.pointerId!==pointer)return;const d
 function endStick(e){if(e.pointerId!==pointer)return;pointer=null;move={x:0,y:0};nub.style.transform=""}
 stick.addEventListener("pointerup",endStick);stick.addEventListener("pointercancel",endStick);
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed+=dt;if(controller)controller.update(dt);if(charging){shotCharge=Math.min(1,shotCharge+dt*.72);$("meterfill").style.width=(shotCharge*100)+"%"}if(scoredCooldown>0)scoredCooldown-=dt;
-const v=inputMove();currentSpeed=Math.hypot(v.x,v.y)>.08&&!ballFlight?speed*Math.min(1,Math.hypot(v.x,v.y)):0;if(currentSpeed>.08){const dir=new THREE.Vector3(v.x,0,-v.y);root.position.addScaledVector(dir,speed*dt);root.rotation.y=Math.atan2(-dir.x,-dir.z);if(controller&&Math.random()<.08)play("sprint_dribble_right",true)}else if(controller&&!charging&&!ballFlight&&controller.current?.name!=="t_pose_bind"&&Math.random()<.018)play("idle_dribble_right",true);
+const v=inputMove();currentSpeed=Math.hypot(v.x,v.y)>.08&&!ballFlight?speed*Math.min(1,Math.hypot(v.x,v.y)):0;if(currentSpeed>.08){const dir=new THREE.Vector3(v.x,0,-v.y);root.position.addScaledVector(dir,speed*dt);root.rotation.y=Math.atan2(-dir.x,-dir.z);if(controller&&Math.random()<.08)play("sprint_dribble_right",true)}if(bindPoseTimer>0){bindPoseTimer-=dt;if(bindPoseTimer<=0)play("idle_dribble_right",true)}
 root.position.x=THREE.MathUtils.clamp(root.position.x,-8.2,8.2);root.position.z=THREE.MathUtils.clamp(root.position.z,-10.2,10.2);
 root.updateWorldMatrix(true,false);updateBall(dt);const target=new THREE.Vector3(root.position.x*.25,2.7,root.position.z+3.2);camera.position.lerp(new THREE.Vector3(root.position.x,5.4,root.position.z+9.5),1-Math.pow(.001,dt));camera.lookAt(target);renderer.render(scene,camera)}
 const clock=new THREE.Clock();camera.position.set(0,5.4,14.5);animate();
