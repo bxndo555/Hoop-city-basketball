@@ -1,75 +1,2465 @@
 {
   "animations": {
-    "idle_dribble_right": {"duration":0.65,"loop":true,"keyframes":[
-      {"time":0,"ballPos":[0.45,0.85,-0.35],"ballState":"held_right","hipsPos":[0.04,0.92,0],"hipsRotY":-0.1,"torsoLeanX":0.12,"torsoLeanZ":-0.05,"velocityImpulse":[0,0],"rightHandPos":[0.45,0.92,-0.35],"leftHandPos":[-0.38,0.85,-0.25],"rightFootPos":[0.22,0,-0.15],"leftFootPos":[-0.22,0,0.15]},
-      {"time":0.45,"ballPos":[0.46,0.12,-0.38],"ballState":"bounce_impact","hipsPos":[0.04,0.86,0],"hipsRotY":-0.1,"torsoLeanX":0.16,"torsoLeanZ":-0.08,"velocityImpulse":[0,0],"rightHandPos":[0.46,0.68,-0.38],"leftHandPos":[-0.38,0.82,-0.25],"rightFootPos":[0.22,0,-0.15],"leftFootPos":[-0.22,0,0.15]},
-      {"time":1,"ballPos":[0.45,0.85,-0.35],"ballState":"held_right","hipsPos":[0.04,0.92,0],"hipsRotY":-0.1,"torsoLeanX":0.12,"torsoLeanZ":-0.05,"velocityImpulse":[0,0],"rightHandPos":[0.45,0.92,-0.35],"leftHandPos":[-0.38,0.85,-0.25],"rightFootPos":[0.22,0,-0.15],"leftFootPos":[-0.22,0,0.15]}]},
-    "sprint_dribble_right":{"duration":0.5,"loop":true,"keyframes":[
-      {"time":0,"ballPos":[0.45,0.85,-0.55],"ballState":"held_right","hipsPos":[0.04,0.9,0],"hipsRotY":-0.08,"torsoLeanX":0.28,"torsoLeanZ":-0.05,"velocityImpulse":[0,-1.2],"rightHandPos":[0.45,0.92,-0.55],"leftHandPos":[-0.35,0.88,-0.1],"rightFootPos":[0.2,0,-0.45],"leftFootPos":[-0.2,0.15,0.35]},
-      {"time":0.5,"ballPos":[0.46,0.12,-0.82],"ballState":"bounce_impact","hipsPos":[0.04,0.85,-0.05],"hipsRotY":-0.08,"torsoLeanX":0.32,"torsoLeanZ":-0.08,"velocityImpulse":[0,-1.3],"rightHandPos":[0.46,0.65,-0.78],"leftHandPos":[-0.35,0.85,-0.4],"rightFootPos":[0.2,0.15,0.35],"leftFootPos":[-0.2,0,-0.45]},
-      {"time":1,"ballPos":[0.45,0.85,-0.55],"ballState":"held_right","hipsPos":[0.04,0.9,0],"hipsRotY":-0.08,"torsoLeanX":0.28,"torsoLeanZ":-0.05,"velocityImpulse":[0,-1.2],"rightHandPos":[0.45,0.92,-0.55],"leftHandPos":[-0.35,0.88,-0.1],"rightFootPos":[0.2,0,-0.45],"leftFootPos":[-0.2,0.15,0.35]}]},
-    "moving_crossover_right_to_left":{"duration":0.42,"keyframes":[
-      {"time":0,"ballPos":[0.45,0.85,-0.35],"ballState":"held_right","hipsPos":[0.05,0.92,0],"hipsRotY":-0.15,"torsoLeanX":0.18,"torsoLeanZ":-0.15,"velocityImpulse":[0.2,-0.8],"rightHandPos":[0.45,0.92,-0.35],"leftHandPos":[-0.4,0.85,-0.25],"rightFootPos":[0.25,0,-0.35],"leftFootPos":[-0.2,0,0.25]},
-      {"time":0.35,"ballPos":[0.18,0.48,-0.52],"ballState":"pushing_down","hipsPos":[0,0.76,-0.08],"hipsRotY":0,"torsoLeanX":0.25,"torsoLeanZ":-0.22,"velocityImpulse":[-0.3,-1],"rightHandPos":[0.22,0.55,-0.52],"leftHandPos":[-0.32,0.68,-0.45],"rightFootPos":[0.28,0,-0.45],"leftFootPos":[-0.25,0,0.1]},
-      {"time":0.55,"ballPos":[-0.08,0.12,-0.6],"ballState":"bounce_impact","hipsPos":[-0.05,0.74,-0.12],"hipsRotY":0.12,"torsoLeanX":0.28,"torsoLeanZ":0.15,"velocityImpulse":[-1.2,-1.35],"rightHandPos":[0.1,0.65,-0.45],"leftHandPos":[-0.28,0.6,-0.55],"rightFootPos":[0.15,0,0.15],"leftFootPos":[-0.35,0,-0.45]},
-      {"time":1,"ballPos":[-0.48,0.88,-0.4],"ballState":"held_left","hipsPos":[-0.08,0.92,-0.05],"hipsRotY":0.18,"torsoLeanX":0.2,"torsoLeanZ":0.12,"velocityImpulse":[-0.8,-1.2],"rightHandPos":[0.4,0.85,-0.25],"leftHandPos":[-0.48,0.95,-0.4],"rightFootPos":[0.2,0,0.25],"leftFootPos":[-0.3,0,-0.4]}]},
-    "moving_behind_the_back_left_to_right":{"duration":0.48,"keyframes":[
-      {"time":0,"ballPos":[-0.45,0.88,-0.35],"ballState":"held_left","hipsPos":[-0.05,0.92,0],"hipsRotY":0.15,"torsoLeanX":0.2,"torsoLeanZ":0.1,"velocityImpulse":[-0.2,-0.9],"leftHandPos":[-0.45,0.95,-0.35],"rightHandPos":[0.4,0.85,-0.25],"leftFootPos":[-0.25,0,-0.35],"rightFootPos":[0.2,0,0.25]},
-      {"time":0.3,"ballPos":[-0.35,0.68,0.28],"ballState":"wrapping_back","hipsPos":[-0.02,0.8,-0.08],"hipsRotY":-0.35,"torsoLeanX":0.28,"torsoLeanZ":0.15,"velocityImpulse":[0.2,-1],"leftHandPos":[-0.35,0.75,0.28],"rightHandPos":[0.35,0.7,0.22],"leftFootPos":[-0.28,0,-0.45],"rightFootPos":[0.25,0,0.1]},
-      {"time":0.55,"ballPos":[0.1,0.12,0.25],"ballState":"bounce_impact","hipsPos":[0.06,0.76,-0.1],"hipsRotY":0.3,"torsoLeanX":0.3,"torsoLeanZ":-0.15,"velocityImpulse":[1.3,-1.4],"leftHandPos":[-0.05,0.65,0.25],"rightHandPos":[0.3,0.62,0.18],"leftFootPos":[-0.15,0,0.2],"rightFootPos":[0.38,0,-0.48]},
-      {"time":1,"ballPos":[0.5,0.88,-0.38],"ballState":"held_right","hipsPos":[0.08,0.92,-0.05],"hipsRotY":-0.15,"torsoLeanX":0.2,"torsoLeanZ":-0.1,"velocityImpulse":[0.85,-1.25],"leftHandPos":[-0.4,0.85,-0.25],"rightHandPos":[0.5,0.95,-0.38],"leftFootPos":[-0.2,0,0.25],"rightFootPos":[0.32,0,-0.42]}]},
-    "moving_hesi_right":{"duration":0.52,"keyframes":[
-      {"time":0,"ballPos":[0.45,0.85,-0.35],"ballState":"held_right","hipsPos":[0.05,0.92,0],"hipsRotY":-0.1,"torsoLeanX":0.22,"torsoLeanZ":-0.1,"velocityImpulse":[0.1,-1],"rightHandPos":[0.45,0.92,-0.35],"leftHandPos":[-0.38,0.85,-0.25],"rightFootPos":[0.25,0,-0.3],"leftFootPos":[-0.22,0,0.2]},
-      {"time":0.35,"ballPos":[0.55,1.12,-0.45],"ballState":"floating_carry","hipsPos":[0.15,1.06,-0.04],"hipsRotY":-0.2,"torsoLeanX":0.05,"torsoLeanZ":-0.22,"velocityImpulse":[0.25,-0.35],"rightHandPos":[0.58,1.08,-0.48],"leftHandPos":[-0.35,0.98,-0.3],"rightFootPos":[0.3,0.05,-0.38],"leftFootPos":[-0.2,0,0.15]},
-      {"time":0.7,"ballPos":[0.52,1.08,-0.48],"ballState":"hang_pause","hipsPos":[0.16,1.02,-0.05],"hipsRotY":-0.22,"torsoLeanX":0.12,"torsoLeanZ":-0.24,"velocityImpulse":[0.15,-0.25],"rightHandPos":[0.55,1.04,-0.5],"leftHandPos":[-0.35,0.95,-0.32],"rightFootPos":[0.3,0,-0.4],"leftFootPos":[-0.2,0,0.15]},
-      {"time":1,"ballPos":[0.48,0.84,-0.42],"ballState":"held_right","hipsPos":[0.08,0.86,-0.08],"hipsRotY":-0.1,"torsoLeanX":0.28,"torsoLeanZ":-0.15,"velocityImpulse":[0.35,-1.45],"rightHandPos":[0.48,0.91,-0.42],"leftHandPos":[-0.38,0.85,-0.25],"rightFootPos":[0.25,0,-0.45],"leftFootPos":[-0.22,0,0.25]}]},
-    "between_the_legs_right_to_left":{"duration":0.46,"keyframes":[
-      {"time":0,"ballPos":[0.45,0.85,-0.35],"ballState":"held_right","hipsPos":[0.05,0.92,0],"hipsRotY":-0.15,"torsoLeanX":0.18,"torsoLeanZ":-0.1,"velocityImpulse":[0,-0.6],"rightHandPos":[0.45,0.92,-0.35],"leftHandPos":[-0.4,0.85,-0.25],"leftFootPos":[-0.22,0,-0.45],"rightFootPos":[0.24,0,0.3]},
-      {"time":0.35,"ballPos":[0.18,0.45,-0.15],"ballState":"pushing_down","hipsPos":[0,0.74,-0.05],"hipsRotY":0.2,"torsoLeanX":0.26,"torsoLeanZ":-0.15,"velocityImpulse":[-0.2,-0.7],"rightHandPos":[0.22,0.52,-0.15],"leftHandPos":[-0.35,0.65,-0.1],"leftFootPos":[-0.25,0,-0.52],"rightFootPos":[0.25,0,0.35]},
-      {"time":0.55,"ballPos":[0,0.12,-0.08],"ballState":"bounce_impact","hipsPos":[-0.04,0.72,-0.05],"hipsRotY":0.25,"torsoLeanX":0.28,"torsoLeanZ":0.12,"velocityImpulse":[-0.5,-0.8],"rightHandPos":[0.12,0.58,-0.12],"leftHandPos":[-0.32,0.58,-0.05],"leftFootPos":[-0.25,0,-0.52],"rightFootPos":[0.25,0,0.35]},
-      {"time":1,"ballPos":[-0.48,0.86,-0.35],"ballState":"held_left","hipsPos":[-0.08,0.9,-0.05],"hipsRotY":0.15,"torsoLeanX":0.18,"torsoLeanZ":0.1,"velocityImpulse":[-0.9,-1.1],"rightHandPos":[0.4,0.85,-0.25],"leftHandPos":[-0.48,0.93,-0.35],"leftFootPos":[-0.22,0,-0.3],"rightFootPos":[0.22,0,0.25]}]},
-    "moving_step_back_right":{"duration":0.58,"keyframes":[
-      {"time":0,"ballPos":[0.45,0.85,-0.35],"ballState":"held_right","hipsPos":[0.05,0.88,0],"hipsRotY":-0.1,"torsoLeanX":0.25,"torsoLeanZ":-0.1,"velocityImpulse":[0,-1.1],"rightHandPos":[0.45,0.92,-0.35],"leftHandPos":[-0.4,0.85,-0.25],"rightFootPos":[0.25,0,-0.45],"leftFootPos":[-0.22,0,0.15]},
-      {"time":0.32,"ballPos":[0.42,0.12,-0.55],"ballState":"bounce_impact","hipsPos":[0.05,0.75,0.05],"hipsRotY":0,"torsoLeanX":0.1,"torsoLeanZ":-0.05,"velocityImpulse":[0.1,0.4],"rightHandPos":[0.44,0.62,-0.5],"leftHandPos":[-0.38,0.78,-0.35],"rightFootPos":[0.28,0,-0.55],"leftFootPos":[-0.22,0.05,0.35]},
-      {"time":0.65,"ballPos":[0.48,0.96,-0.28],"ballState":"floating_carry","hipsPos":[0.08,0.98,0.15],"hipsRotY":0.05,"torsoLeanX":-0.15,"torsoLeanZ":0,"velocityImpulse":[0.25,1.5],"rightHandPos":[0.5,1.02,-0.3],"leftHandPos":[-0.35,0.92,-0.35],"rightFootPos":[0.3,0.12,0.1],"leftFootPos":[-0.25,0.08,0.55]},
-      {"time":1,"ballPos":[0.46,0.88,-0.35],"ballState":"held_right","hipsPos":[0.05,0.92,0],"hipsRotY":0,"torsoLeanX":0,"torsoLeanZ":0,"velocityImpulse":[0,0.1],"rightHandPos":[0.46,0.95,-0.35],"leftHandPos":[-0.38,0.9,-0.35],"rightFootPos":[0.26,0,-0.25],"leftFootPos":[-0.26,0,0.25]}]},
-    "in_and_out_right":{"duration":0.45,"keyframes":[
-      {"time":0,"ballPos":[0.45,0.85,-0.35],"ballState":"held_right","hipsPos":[0.05,0.92,0],"hipsRotY":-0.1,"torsoLeanX":0.18,"torsoLeanZ":-0.1,"velocityImpulse":[0,-0.8],"rightHandPos":[0.45,0.92,-0.35],"leftHandPos":[-0.38,0.85,-0.25],"rightFootPos":[0.24,0,-0.3],"leftFootPos":[-0.22,0,0.2]},
-      {"time":0.4,"ballPos":[0.04,0.12,-0.52],"ballState":"bounce_impact","hipsPos":[-0.08,0.78,-0.05],"hipsRotY":0.22,"torsoLeanX":0.25,"torsoLeanZ":0.22,"velocityImpulse":[-0.5,-0.9],"rightHandPos":[0.06,0.62,-0.48],"leftHandPos":[-0.35,0.75,-0.3],"rightFootPos":[0.18,0,-0.38],"leftFootPos":[-0.3,0,-0.25]},
-      {"time":0.72,"ballPos":[0.55,0.82,-0.45],"ballState":"floating_carry","hipsPos":[0.14,0.84,-0.08],"hipsRotY":-0.25,"torsoLeanX":0.26,"torsoLeanZ":-0.25,"velocityImpulse":[1.35,-1.2],"rightHandPos":[0.58,0.88,-0.45],"leftHandPos":[-0.35,0.85,-0.25],"rightFootPos":[0.38,0,-0.45],"leftFootPos":[-0.15,0,0.2]},
-      {"time":1,"ballPos":[0.48,0.86,-0.38],"ballState":"held_right","hipsPos":[0.06,0.92,0],"hipsRotY":-0.12,"torsoLeanX":0.18,"torsoLeanZ":-0.1,"velocityImpulse":[0.6,-1.1],"rightHandPos":[0.48,0.93,-0.38],"leftHandPos":[-0.38,0.85,-0.25],"rightFootPos":[0.25,0,-0.35],"leftFootPos":[-0.22,0,0.22]}]},
-    "spin_move_right":{"duration":0.6,"keyframes":[
-      {"time":0,"ballPos":[0.42,0.85,-0.35],"ballState":"held_right","hipsPos":[0,0.88,0],"hipsRotY":0,"torsoLeanX":0.22,"torsoLeanZ":-0.1,"velocityImpulse":[0.2,-1.1],"rightHandPos":[0.42,0.92,-0.35],"leftHandPos":[-0.35,0.85,-0.25],"rightFootPos":[0.22,0,-0.35],"leftFootPos":[-0.22,0,0.2]},
-      {"time":0.33,"ballPos":[0.35,0.78,-0.2],"ballState":"floating_carry","hipsPos":[0,0.82,-0.05],"hipsRotY":2.1,"torsoLeanX":0.2,"torsoLeanZ":0,"velocityImpulse":[0.5,-1.2],"rightHandPos":[0.36,0.85,-0.2],"leftHandPos":[-0.32,0.85,-0.25],"rightFootPos":[0.18,0.05,-0.2],"leftFootPos":[-0.18,0,0.1]},
-      {"time":0.66,"ballPos":[0.35,0.12,-0.25],"ballState":"bounce_impact","hipsPos":[0,0.82,-0.08],"hipsRotY":4.2,"torsoLeanX":0.2,"torsoLeanZ":0,"velocityImpulse":[0.3,-1.3],"rightHandPos":[0.35,0.65,-0.25],"leftHandPos":[-0.32,0.85,-0.25],"rightFootPos":[0.2,0,-0.25],"leftFootPos":[-0.2,0.05,0.15]},
-      {"time":1,"ballPos":[0.46,0.86,-0.38],"ballState":"held_right","hipsPos":[0.04,0.92,0],"hipsRotY":6.283,"torsoLeanX":0.18,"torsoLeanZ":-0.08,"velocityImpulse":[0,-1.1],"rightHandPos":[0.46,0.93,-0.38],"leftHandPos":[-0.38,0.85,-0.25],"rightFootPos":[0.24,0,-0.3],"leftFootPos":[-0.22,0,0.2]}]},
-    "snatch_back_right":{"duration":0.5,"keyframes":[
-      {"time":0,"ballPos":[0.45,0.85,-0.5],"ballState":"held_right","hipsPos":[0.04,0.88,0],"hipsRotY":-0.1,"torsoLeanX":0.28,"torsoLeanZ":-0.1,"velocityImpulse":[0,-1],"rightHandPos":[0.45,0.92,-0.5],"leftHandPos":[-0.35,0.85,-0.25],"rightFootPos":[0.22,0,-0.45],"leftFootPos":[-0.22,0,0.15]},
-      {"time":0.42,"ballPos":[0.02,0.12,-0.1],"ballState":"bounce_impact","hipsPos":[0,0.74,0.1],"hipsRotY":0.25,"torsoLeanX":0.15,"torsoLeanZ":0.05,"velocityImpulse":[0,1.45],"rightHandPos":[0.15,0.58,-0.12],"leftHandPos":[-0.28,0.62,-0.08],"rightFootPos":[0.25,0.05,0.3],"leftFootPos":[-0.24,0,-0.35]},
-      {"time":1,"ballPos":[-0.46,0.88,-0.35],"ballState":"held_left","hipsPos":[-0.04,0.92,0],"hipsRotY":0,"torsoLeanX":0.05,"torsoLeanZ":0,"velocityImpulse":[0,0.2],"rightHandPos":[0.38,0.88,-0.3],"leftHandPos":[-0.46,0.95,-0.35],"rightFootPos":[0.25,0,0.25],"leftFootPos":[-0.25,0,-0.25]}]},
-    "triple_threat_jab":{"duration":0.4,"keyframes":[
-      {"time":0,"ballPos":[0.32,0.95,-0.32],"ballState":"gathering","hipsPos":[0,0.86,0],"hipsRotY":0,"torsoLeanX":0.2,"torsoLeanZ":0,"velocityImpulse":[0,0],"rightHandPos":[0.36,0.98,-0.32],"leftHandPos":[0.22,0.95,-0.36],"rightFootPos":[0.22,0,-0.15],"leftFootPos":[-0.22,0,0.15]},
-      {"time":0.45,"ballPos":[0.42,0.72,-0.52],"ballState":"gathering","hipsPos":[0.08,0.78,-0.08],"hipsRotY":-0.18,"torsoLeanX":0.3,"torsoLeanZ":-0.15,"velocityImpulse":[0,-0.2],"rightHandPos":[0.46,0.76,-0.52],"leftHandPos":[0.32,0.74,-0.55],"rightFootPos":[0.34,0,-0.55],"leftFootPos":[-0.22,0,0.15]},
-      {"time":1,"ballPos":[0.32,0.95,-0.32],"ballState":"gathering","hipsPos":[0,0.86,0],"hipsRotY":0,"torsoLeanX":0.2,"torsoLeanZ":0,"velocityImpulse":[0,0],"rightHandPos":[0.36,0.98,-0.32],"leftHandPos":[0.22,0.95,-0.36],"rightFootPos":[0.22,0,-0.15],"leftFootPos":[-0.22,0,0.15]}]},
-    "jump_shot_right":{"duration":0.85,"keyframes":[
-      {"time":0,"ballPos":[0.2,0.82,-0.38],"ballState":"gathering","hipsPos":[0,0.76,0],"hipsRotY":0.05,"torsoLeanX":0.22,"torsoLeanZ":0,"velocityImpulse":[0,0],"rightHandPos":[0.24,0.85,-0.38],"leftHandPos":[0.08,0.84,-0.4],"rightFootPos":[0.2,0,-0.2],"leftFootPos":[-0.2,0,0.15]},
-      {"time":0.45,"ballPos":[0.16,1.98,-0.25],"ballState":"set_point","hipsPos":[0,1.32,0],"hipsRotY":0.05,"torsoLeanX":-0.05,"torsoLeanZ":0,"velocityImpulse":[0,0],"rightHandPos":[0.18,1.92,-0.24],"leftHandPos":[0.04,1.94,-0.28],"rightFootPos":[0.18,0.35,-0.15],"leftFootPos":[-0.18,0.32,0.1]},
-      {"time":0.72,"ballPos":[0.16,2.28,-0.45],"ballState":"released","hipsPos":[0,1.42,0],"hipsRotY":0.05,"torsoLeanX":-0.08,"torsoLeanZ":0,"velocityImpulse":[0,0],"rightHandPos":[0.16,2.22,-0.42],"leftHandPos":[0.02,2.02,-0.32],"rightFootPos":[0.18,0.42,-0.18],"leftFootPos":[-0.18,0.38,0.12]},
-      {"time":1,"ballPos":[0.16,2.28,-0.45],"ballState":"released","hipsPos":[0,0.92,0],"hipsRotY":0,"torsoLeanX":0,"torsoLeanZ":0,"velocityImpulse":[0,0],"rightHandPos":[0.22,1.55,-0.35],"leftHandPos":[-0.22,1.35,-0.25],"rightFootPos":[0.2,0,-0.15],"leftFootPos":[-0.2,0,0.15]}]},
-    "fadeaway_shot_right":{"duration":0.95,"keyframes":[
-      {"time":0,"ballPos":[0.2,0.8,-0.35],"ballState":"gathering","hipsPos":[0,0.74,0],"hipsRotY":0.1,"torsoLeanX":0.18,"torsoLeanZ":0,"velocityImpulse":[0,0.3],"rightHandPos":[0.24,0.84,-0.35],"leftHandPos":[0.08,0.82,-0.38],"rightFootPos":[0.2,0,-0.15],"leftFootPos":[-0.2,0,0.2]},
-      {"time":0.45,"ballPos":[0.15,2.02,-0.15],"ballState":"set_point","hipsPos":[0,1.3,0.15],"hipsRotY":0.1,"torsoLeanX":-0.28,"torsoLeanZ":0,"velocityImpulse":[0,1.1],"rightHandPos":[0.18,1.96,-0.15],"leftHandPos":[0.04,1.98,-0.18],"rightFootPos":[0.18,0.35,-0.25],"leftFootPos":[-0.18,0.3,0.15]},
-      {"time":0.75,"ballPos":[0.15,2.25,-0.32],"ballState":"released","hipsPos":[0,1.38,0.25],"hipsRotY":0.1,"torsoLeanX":-0.35,"torsoLeanZ":0,"velocityImpulse":[0,0.6],"rightHandPos":[0.16,2.2,-0.3],"leftHandPos":[0.02,1.98,-0.2],"rightFootPos":[0.18,0.4,-0.3],"leftFootPos":[-0.18,0.35,0.25]},
-      {"time":1,"ballPos":[0.15,2.25,-0.32],"ballState":"released","hipsPos":[0,0.92,0],"hipsRotY":0,"torsoLeanX":-0.1,"torsoLeanZ":0,"velocityImpulse":[0,0],"rightHandPos":[0.22,1.5,-0.3],"leftHandPos":[-0.22,1.3,-0.2],"rightFootPos":[0.2,0,-0.15],"leftFootPos":[-0.2,0,0.2]}]},
-    "finger_roll_layup_right":{"duration":0.8,"keyframes":[
-      {"time":0,"ballPos":[0.25,0.95,-0.45],"ballState":"gathering","hipsPos":[0,0.85,0],"hipsRotY":0,"torsoLeanX":0.25,"torsoLeanZ":0,"velocityImpulse":[0,-1.4],"rightHandPos":[0.28,0.95,-0.45],"leftHandPos":[0.12,0.95,-0.48],"rightFootPos":[0.2,0.15,0.2],"leftFootPos":[-0.2,0,-0.35]},
-      {"time":0.4,"ballPos":[0.24,1.75,-0.48],"ballState":"set_point","hipsPos":[0,1.45,-0.05],"hipsRotY":-0.1,"torsoLeanX":0.15,"torsoLeanZ":-0.08,"velocityImpulse":[0,-1.2],"rightHandPos":[0.25,1.7,-0.48],"leftHandPos":[-0.25,1.5,-0.35],"rightFootPos":[0.22,0.65,-0.35],"leftFootPos":[-0.2,0.35,0.15]},
-      {"time":0.68,"ballPos":[0.25,2.35,-0.52],"ballState":"released","hipsPos":[0,1.58,-0.08],"hipsRotY":-0.15,"torsoLeanX":0.1,"torsoLeanZ":-0.1,"velocityImpulse":[0,-0.8],"rightHandPos":[0.25,2.28,-0.5],"leftHandPos":[-0.3,1.45,-0.3],"rightFootPos":[0.22,0.72,-0.35],"leftFootPos":[-0.2,0.45,0.15]},
-      {"time":1,"ballPos":[0.25,2.35,-0.52],"ballState":"released","hipsPos":[0,0.92,0],"hipsRotY":0,"torsoLeanX":0.1,"torsoLeanZ":0,"velocityImpulse":[0,-0.2],"rightHandPos":[0.25,1.4,-0.3],"leftHandPos":[-0.25,1.25,-0.25],"rightFootPos":[0.2,0,-0.2],"leftFootPos":[-0.2,0,0.2]}]},
-    "tomahawk_dunk_right":{"duration":0.9,"keyframes":[
-      {"time":0,"ballPos":[0.25,0.85,-0.45],"ballState":"gathering","hipsPos":[0,0.75,0],"hipsRotY":0,"torsoLeanX":0.3,"torsoLeanZ":0,"velocityImpulse":[0,-1.6],"rightHandPos":[0.28,0.85,-0.45],"leftHandPos":[0.1,0.85,-0.48],"rightFootPos":[0.22,0,-0.35],"leftFootPos":[-0.22,0,-0.3]},
-      {"time":0.45,"ballPos":[0.22,2.35,0.25],"ballState":"set_point","hipsPos":[0,1.75,-0.05],"hipsRotY":-0.2,"torsoLeanX":-0.25,"torsoLeanZ":-0.1,"velocityImpulse":[0,-1.4],"rightHandPos":[0.24,2.38,0.28],"leftHandPos":[-0.35,1.85,-0.35],"rightFootPos":[0.22,0.85,0.15],"leftFootPos":[-0.22,0.8,0.2]},
-      {"time":0.78,"ballPos":[0.05,2.95,-0.55],"ballState":"released","hipsPos":[0,1.85,-0.1],"hipsRotY":0,"torsoLeanX":0.35,"torsoLeanZ":0,"velocityImpulse":[0,-0.6],"rightHandPos":[0.08,2.98,-0.52],"leftHandPos":[-0.35,1.75,-0.3],"rightFootPos":[0.2,0.95,-0.25],"leftFootPos":[-0.2,0.9,-0.2]},
-      {"time":1,"ballPos":[0.05,2.95,-0.55],"ballState":"released","hipsPos":[0,0.92,0],"hipsRotY":0,"torsoLeanX":0.15,"torsoLeanZ":0,"velocityImpulse":[0,0],"rightHandPos":[0.25,1.3,-0.3],"leftHandPos":[-0.25,1.3,-0.3],"rightFootPos":[0.22,0,-0.2],"leftFootPos":[-0.22,0,0.2]}]}
+    "idle_dribble_right": {
+      "duration": 0.65,
+      "loop": true,
+      "keyframes": [
+        {
+          "time": 0,
+          "ballPos": [
+            0.45,
+            0.85,
+            -0.35
+          ],
+          "ballState": "held_right",
+          "hipsPos": [
+            0.04,
+            0.92,
+            0
+          ],
+          "hipsRotY": -0.1,
+          "torsoLeanX": 0.12,
+          "torsoLeanZ": -0.05,
+          "velocityImpulse": [
+            0,
+            0
+          ],
+          "rightHandPos": [
+            0.45,
+            0.92,
+            -0.35
+          ],
+          "leftHandPos": [
+            -0.38,
+            0.85,
+            -0.25
+          ],
+          "rightFootPos": [
+            0.22,
+            0,
+            -0.15
+          ],
+          "leftFootPos": [
+            -0.22,
+            0,
+            0.15
+          ]
+        },
+        {
+          "time": 0.45,
+          "ballPos": [
+            0.46,
+            0.12,
+            -0.38
+          ],
+          "ballState": "bounce_impact",
+          "hipsPos": [
+            0.04,
+            0.86,
+            0
+          ],
+          "hipsRotY": -0.1,
+          "torsoLeanX": 0.16,
+          "torsoLeanZ": -0.08,
+          "velocityImpulse": [
+            0,
+            0
+          ],
+          "rightHandPos": [
+            0.46,
+            0.68,
+            -0.38
+          ],
+          "leftHandPos": [
+            -0.38,
+            0.82,
+            -0.25
+          ],
+          "rightFootPos": [
+            0.22,
+            0,
+            -0.15
+          ],
+          "leftFootPos": [
+            -0.22,
+            0,
+            0.15
+          ]
+        },
+        {
+          "time": 1,
+          "ballPos": [
+            0.45,
+            0.85,
+            -0.35
+          ],
+          "ballState": "held_right",
+          "hipsPos": [
+            0.04,
+            0.92,
+            0
+          ],
+          "hipsRotY": -0.1,
+          "torsoLeanX": 0.12,
+          "torsoLeanZ": -0.05,
+          "velocityImpulse": [
+            0,
+            0
+          ],
+          "rightHandPos": [
+            0.45,
+            0.92,
+            -0.35
+          ],
+          "leftHandPos": [
+            -0.38,
+            0.85,
+            -0.25
+          ],
+          "rightFootPos": [
+            0.22,
+            0,
+            -0.15
+          ],
+          "leftFootPos": [
+            -0.22,
+            0,
+            0.15
+          ]
+        }
+      ]
+    },
+    "sprint_dribble_right": {
+      "duration": 0.5,
+      "loop": true,
+      "keyframes": [
+        {
+          "time": 0,
+          "ballPos": [
+            0.45,
+            0.85,
+            -0.55
+          ],
+          "ballState": "held_right",
+          "hipsPos": [
+            0.04,
+            0.9,
+            0
+          ],
+          "hipsRotY": -0.08,
+          "torsoLeanX": 0.28,
+          "torsoLeanZ": -0.05,
+          "velocityImpulse": [
+            0,
+            -1.2
+          ],
+          "rightHandPos": [
+            0.45,
+            0.92,
+            -0.55
+          ],
+          "leftHandPos": [
+            -0.35,
+            0.88,
+            -0.1
+          ],
+          "rightFootPos": [
+            0.2,
+            0,
+            -0.45
+          ],
+          "leftFootPos": [
+            -0.2,
+            0.15,
+            0.35
+          ]
+        },
+        {
+          "time": 0.5,
+          "ballPos": [
+            0.46,
+            0.12,
+            -0.82
+          ],
+          "ballState": "bounce_impact",
+          "hipsPos": [
+            0.04,
+            0.85,
+            -0.05
+          ],
+          "hipsRotY": -0.08,
+          "torsoLeanX": 0.32,
+          "torsoLeanZ": -0.08,
+          "velocityImpulse": [
+            0,
+            -1.3
+          ],
+          "rightHandPos": [
+            0.46,
+            0.65,
+            -0.78
+          ],
+          "leftHandPos": [
+            -0.35,
+            0.85,
+            -0.4
+          ],
+          "rightFootPos": [
+            0.2,
+            0.15,
+            0.35
+          ],
+          "leftFootPos": [
+            -0.2,
+            0,
+            -0.45
+          ]
+        },
+        {
+          "time": 1,
+          "ballPos": [
+            0.45,
+            0.85,
+            -0.55
+          ],
+          "ballState": "held_right",
+          "hipsPos": [
+            0.04,
+            0.9,
+            0
+          ],
+          "hipsRotY": -0.08,
+          "torsoLeanX": 0.28,
+          "torsoLeanZ": -0.05,
+          "velocityImpulse": [
+            0,
+            -1.2
+          ],
+          "rightHandPos": [
+            0.45,
+            0.92,
+            -0.55
+          ],
+          "leftHandPos": [
+            -0.35,
+            0.88,
+            -0.1
+          ],
+          "rightFootPos": [
+            0.2,
+            0,
+            -0.45
+          ],
+          "leftFootPos": [
+            -0.2,
+            0.15,
+            0.35
+          ]
+        }
+      ]
+    },
+    "moving_crossover_right_to_left": {
+      "duration": 0.42,
+      "keyframes": [
+        {
+          "time": 0,
+          "ballPos": [
+            0.45,
+            0.85,
+            -0.35
+          ],
+          "ballState": "held_right",
+          "hipsPos": [
+            0.05,
+            0.92,
+            0
+          ],
+          "hipsRotY": -0.15,
+          "torsoLeanX": 0.18,
+          "torsoLeanZ": -0.15,
+          "velocityImpulse": [
+            0.2,
+            -0.8
+          ],
+          "rightHandPos": [
+            0.45,
+            0.92,
+            -0.35
+          ],
+          "leftHandPos": [
+            -0.4,
+            0.85,
+            -0.25
+          ],
+          "rightFootPos": [
+            0.25,
+            0,
+            -0.35
+          ],
+          "leftFootPos": [
+            -0.2,
+            0,
+            0.25
+          ]
+        },
+        {
+          "time": 0.35,
+          "ballPos": [
+            0.18,
+            0.48,
+            -0.52
+          ],
+          "ballState": "pushing_down",
+          "hipsPos": [
+            0,
+            0.76,
+            -0.08
+          ],
+          "hipsRotY": 0,
+          "torsoLeanX": 0.25,
+          "torsoLeanZ": -0.22,
+          "velocityImpulse": [
+            -0.3,
+            -1
+          ],
+          "rightHandPos": [
+            0.22,
+            0.55,
+            -0.52
+          ],
+          "leftHandPos": [
+            -0.32,
+            0.68,
+            -0.45
+          ],
+          "rightFootPos": [
+            0.28,
+            0,
+            -0.45
+          ],
+          "leftFootPos": [
+            -0.25,
+            0,
+            0.1
+          ]
+        },
+        {
+          "time": 0.55,
+          "ballPos": [
+            -0.08,
+            0.12,
+            -0.6
+          ],
+          "ballState": "bounce_impact",
+          "hipsPos": [
+            -0.05,
+            0.74,
+            -0.12
+          ],
+          "hipsRotY": 0.12,
+          "torsoLeanX": 0.28,
+          "torsoLeanZ": 0.15,
+          "velocityImpulse": [
+            -1.2,
+            -1.35
+          ],
+          "rightHandPos": [
+            0.1,
+            0.65,
+            -0.45
+          ],
+          "leftHandPos": [
+            -0.28,
+            0.6,
+            -0.55
+          ],
+          "rightFootPos": [
+            0.15,
+            0,
+            0.15
+          ],
+          "leftFootPos": [
+            -0.35,
+            0,
+            -0.45
+          ]
+        },
+        {
+          "time": 1,
+          "ballPos": [
+            -0.48,
+            0.88,
+            -0.4
+          ],
+          "ballState": "held_left",
+          "hipsPos": [
+            -0.08,
+            0.92,
+            -0.05
+          ],
+          "hipsRotY": 0.18,
+          "torsoLeanX": 0.2,
+          "torsoLeanZ": 0.12,
+          "velocityImpulse": [
+            -0.8,
+            -1.2
+          ],
+          "rightHandPos": [
+            0.4,
+            0.85,
+            -0.25
+          ],
+          "leftHandPos": [
+            -0.48,
+            0.95,
+            -0.4
+          ],
+          "rightFootPos": [
+            0.2,
+            0,
+            0.25
+          ],
+          "leftFootPos": [
+            -0.3,
+            0,
+            -0.4
+          ]
+        }
+      ]
+    },
+    "moving_behind_the_back_left_to_right": {
+      "duration": 0.48,
+      "keyframes": [
+        {
+          "time": 0,
+          "ballPos": [
+            -0.45,
+            0.88,
+            -0.35
+          ],
+          "ballState": "held_left",
+          "hipsPos": [
+            -0.05,
+            0.92,
+            0
+          ],
+          "hipsRotY": 0.15,
+          "torsoLeanX": 0.2,
+          "torsoLeanZ": 0.1,
+          "velocityImpulse": [
+            -0.2,
+            -0.9
+          ],
+          "leftHandPos": [
+            -0.45,
+            0.95,
+            -0.35
+          ],
+          "rightHandPos": [
+            0.4,
+            0.85,
+            -0.25
+          ],
+          "leftFootPos": [
+            -0.25,
+            0,
+            -0.35
+          ],
+          "rightFootPos": [
+            0.2,
+            0,
+            0.25
+          ]
+        },
+        {
+          "time": 0.3,
+          "ballPos": [
+            -0.35,
+            0.68,
+            0.28
+          ],
+          "ballState": "wrapping_back",
+          "hipsPos": [
+            -0.02,
+            0.8,
+            -0.08
+          ],
+          "hipsRotY": -0.35,
+          "torsoLeanX": 0.28,
+          "torsoLeanZ": 0.15,
+          "velocityImpulse": [
+            0.2,
+            -1
+          ],
+          "leftHandPos": [
+            -0.35,
+            0.75,
+            0.28
+          ],
+          "rightHandPos": [
+            0.35,
+            0.7,
+            0.22
+          ],
+          "leftFootPos": [
+            -0.28,
+            0,
+            -0.45
+          ],
+          "rightFootPos": [
+            0.25,
+            0,
+            0.1
+          ]
+        },
+        {
+          "time": 0.55,
+          "ballPos": [
+            0.1,
+            0.12,
+            0.25
+          ],
+          "ballState": "bounce_impact",
+          "hipsPos": [
+            0.06,
+            0.76,
+            -0.1
+          ],
+          "hipsRotY": 0.3,
+          "torsoLeanX": 0.3,
+          "torsoLeanZ": -0.15,
+          "velocityImpulse": [
+            1.3,
+            -1.4
+          ],
+          "leftHandPos": [
+            -0.05,
+            0.65,
+            0.25
+          ],
+          "rightHandPos": [
+            0.3,
+            0.62,
+            0.18
+          ],
+          "leftFootPos": [
+            -0.15,
+            0,
+            0.2
+          ],
+          "rightFootPos": [
+            0.38,
+            0,
+            -0.48
+          ]
+        },
+        {
+          "time": 1,
+          "ballPos": [
+            0.5,
+            0.88,
+            -0.38
+          ],
+          "ballState": "held_right",
+          "hipsPos": [
+            0.08,
+            0.92,
+            -0.05
+          ],
+          "hipsRotY": -0.15,
+          "torsoLeanX": 0.2,
+          "torsoLeanZ": -0.1,
+          "velocityImpulse": [
+            0.85,
+            -1.25
+          ],
+          "leftHandPos": [
+            -0.4,
+            0.85,
+            -0.25
+          ],
+          "rightHandPos": [
+            0.5,
+            0.95,
+            -0.38
+          ],
+          "leftFootPos": [
+            -0.2,
+            0,
+            0.25
+          ],
+          "rightFootPos": [
+            0.32,
+            0,
+            -0.42
+          ]
+        }
+      ]
+    },
+    "moving_hesi_right": {
+      "duration": 0.52,
+      "keyframes": [
+        {
+          "time": 0,
+          "ballPos": [
+            0.45,
+            0.85,
+            -0.35
+          ],
+          "ballState": "held_right",
+          "hipsPos": [
+            0.05,
+            0.92,
+            0
+          ],
+          "hipsRotY": -0.1,
+          "torsoLeanX": 0.22,
+          "torsoLeanZ": -0.1,
+          "velocityImpulse": [
+            0.1,
+            -1
+          ],
+          "rightHandPos": [
+            0.45,
+            0.92,
+            -0.35
+          ],
+          "leftHandPos": [
+            -0.38,
+            0.85,
+            -0.25
+          ],
+          "rightFootPos": [
+            0.25,
+            0,
+            -0.3
+          ],
+          "leftFootPos": [
+            -0.22,
+            0,
+            0.2
+          ]
+        },
+        {
+          "time": 0.35,
+          "ballPos": [
+            0.55,
+            1.12,
+            -0.45
+          ],
+          "ballState": "floating_carry",
+          "hipsPos": [
+            0.15,
+            1.06,
+            -0.04
+          ],
+          "hipsRotY": -0.2,
+          "torsoLeanX": 0.05,
+          "torsoLeanZ": -0.22,
+          "velocityImpulse": [
+            0.25,
+            -0.35
+          ],
+          "rightHandPos": [
+            0.58,
+            1.08,
+            -0.48
+          ],
+          "leftHandPos": [
+            -0.35,
+            0.98,
+            -0.3
+          ],
+          "rightFootPos": [
+            0.3,
+            0.05,
+            -0.38
+          ],
+          "leftFootPos": [
+            -0.2,
+            0,
+            0.15
+          ]
+        },
+        {
+          "time": 0.7,
+          "ballPos": [
+            0.52,
+            1.08,
+            -0.48
+          ],
+          "ballState": "hang_pause",
+          "hipsPos": [
+            0.16,
+            1.02,
+            -0.05
+          ],
+          "hipsRotY": -0.22,
+          "torsoLeanX": 0.12,
+          "torsoLeanZ": -0.24,
+          "velocityImpulse": [
+            0.15,
+            -0.25
+          ],
+          "rightHandPos": [
+            0.55,
+            1.04,
+            -0.5
+          ],
+          "leftHandPos": [
+            -0.35,
+            0.95,
+            -0.32
+          ],
+          "rightFootPos": [
+            0.3,
+            0,
+            -0.4
+          ],
+          "leftFootPos": [
+            -0.2,
+            0,
+            0.15
+          ]
+        },
+        {
+          "time": 1,
+          "ballPos": [
+            0.48,
+            0.84,
+            -0.42
+          ],
+          "ballState": "held_right",
+          "hipsPos": [
+            0.08,
+            0.86,
+            -0.08
+          ],
+          "hipsRotY": -0.1,
+          "torsoLeanX": 0.28,
+          "torsoLeanZ": -0.15,
+          "velocityImpulse": [
+            0.35,
+            -1.45
+          ],
+          "rightHandPos": [
+            0.48,
+            0.91,
+            -0.42
+          ],
+          "leftHandPos": [
+            -0.38,
+            0.85,
+            -0.25
+          ],
+          "rightFootPos": [
+            0.25,
+            0,
+            -0.45
+          ],
+          "leftFootPos": [
+            -0.22,
+            0,
+            0.25
+          ]
+        }
+      ]
+    },
+    "between_the_legs_right_to_left": {
+      "duration": 0.46,
+      "keyframes": [
+        {
+          "time": 0,
+          "ballPos": [
+            0.45,
+            0.85,
+            -0.35
+          ],
+          "ballState": "held_right",
+          "hipsPos": [
+            0.05,
+            0.92,
+            0
+          ],
+          "hipsRotY": -0.15,
+          "torsoLeanX": 0.18,
+          "torsoLeanZ": -0.1,
+          "velocityImpulse": [
+            0,
+            -0.6
+          ],
+          "rightHandPos": [
+            0.45,
+            0.92,
+            -0.35
+          ],
+          "leftHandPos": [
+            -0.4,
+            0.85,
+            -0.25
+          ],
+          "leftFootPos": [
+            -0.22,
+            0,
+            -0.45
+          ],
+          "rightFootPos": [
+            0.24,
+            0,
+            0.3
+          ]
+        },
+        {
+          "time": 0.35,
+          "ballPos": [
+            0.18,
+            0.45,
+            -0.15
+          ],
+          "ballState": "pushing_down",
+          "hipsPos": [
+            0,
+            0.74,
+            -0.05
+          ],
+          "hipsRotY": 0.2,
+          "torsoLeanX": 0.26,
+          "torsoLeanZ": -0.15,
+          "velocityImpulse": [
+            -0.2,
+            -0.7
+          ],
+          "rightHandPos": [
+            0.22,
+            0.52,
+            -0.15
+          ],
+          "leftHandPos": [
+            -0.35,
+            0.65,
+            -0.1
+          ],
+          "leftFootPos": [
+            -0.25,
+            0,
+            -0.52
+          ],
+          "rightFootPos": [
+            0.25,
+            0,
+            0.35
+          ]
+        },
+        {
+          "time": 0.55,
+          "ballPos": [
+            0,
+            0.12,
+            -0.08
+          ],
+          "ballState": "bounce_impact",
+          "hipsPos": [
+            -0.04,
+            0.72,
+            -0.05
+          ],
+          "hipsRotY": 0.25,
+          "torsoLeanX": 0.28,
+          "torsoLeanZ": 0.12,
+          "velocityImpulse": [
+            -0.5,
+            -0.8
+          ],
+          "rightHandPos": [
+            0.12,
+            0.58,
+            -0.12
+          ],
+          "leftHandPos": [
+            -0.32,
+            0.58,
+            -0.05
+          ],
+          "leftFootPos": [
+            -0.25,
+            0,
+            -0.52
+          ],
+          "rightFootPos": [
+            0.25,
+            0,
+            0.35
+          ]
+        },
+        {
+          "time": 1,
+          "ballPos": [
+            -0.48,
+            0.86,
+            -0.35
+          ],
+          "ballState": "held_left",
+          "hipsPos": [
+            -0.08,
+            0.9,
+            -0.05
+          ],
+          "hipsRotY": 0.15,
+          "torsoLeanX": 0.18,
+          "torsoLeanZ": 0.1,
+          "velocityImpulse": [
+            -0.9,
+            -1.1
+          ],
+          "rightHandPos": [
+            0.4,
+            0.85,
+            -0.25
+          ],
+          "leftHandPos": [
+            -0.48,
+            0.93,
+            -0.35
+          ],
+          "leftFootPos": [
+            -0.22,
+            0,
+            -0.3
+          ],
+          "rightFootPos": [
+            0.22,
+            0,
+            0.25
+          ]
+        }
+      ]
+    },
+    "moving_step_back_right": {
+      "duration": 0.58,
+      "keyframes": [
+        {
+          "time": 0,
+          "ballPos": [
+            0.45,
+            0.85,
+            -0.35
+          ],
+          "ballState": "held_right",
+          "hipsPos": [
+            0.05,
+            0.88,
+            0
+          ],
+          "hipsRotY": -0.1,
+          "torsoLeanX": 0.25,
+          "torsoLeanZ": -0.1,
+          "velocityImpulse": [
+            0,
+            -1.1
+          ],
+          "rightHandPos": [
+            0.45,
+            0.92,
+            -0.35
+          ],
+          "leftHandPos": [
+            -0.4,
+            0.85,
+            -0.25
+          ],
+          "rightFootPos": [
+            0.25,
+            0,
+            -0.45
+          ],
+          "leftFootPos": [
+            -0.22,
+            0,
+            0.15
+          ]
+        },
+        {
+          "time": 0.32,
+          "ballPos": [
+            0.42,
+            0.12,
+            -0.55
+          ],
+          "ballState": "bounce_impact",
+          "hipsPos": [
+            0.05,
+            0.75,
+            0.05
+          ],
+          "hipsRotY": 0,
+          "torsoLeanX": 0.1,
+          "torsoLeanZ": -0.05,
+          "velocityImpulse": [
+            0.1,
+            0.4
+          ],
+          "rightHandPos": [
+            0.44,
+            0.62,
+            -0.5
+          ],
+          "leftHandPos": [
+            -0.38,
+            0.78,
+            -0.35
+          ],
+          "rightFootPos": [
+            0.28,
+            0,
+            -0.55
+          ],
+          "leftFootPos": [
+            -0.22,
+            0.05,
+            0.35
+          ]
+        },
+        {
+          "time": 0.65,
+          "ballPos": [
+            0.48,
+            0.96,
+            -0.28
+          ],
+          "ballState": "floating_carry",
+          "hipsPos": [
+            0.08,
+            0.98,
+            0.15
+          ],
+          "hipsRotY": 0.05,
+          "torsoLeanX": -0.15,
+          "torsoLeanZ": 0,
+          "velocityImpulse": [
+            0.25,
+            1.5
+          ],
+          "rightHandPos": [
+            0.5,
+            1.02,
+            -0.3
+          ],
+          "leftHandPos": [
+            -0.35,
+            0.92,
+            -0.35
+          ],
+          "rightFootPos": [
+            0.3,
+            0.12,
+            0.1
+          ],
+          "leftFootPos": [
+            -0.25,
+            0.08,
+            0.55
+          ]
+        },
+        {
+          "time": 1,
+          "ballPos": [
+            0.46,
+            0.88,
+            -0.35
+          ],
+          "ballState": "held_right",
+          "hipsPos": [
+            0.05,
+            0.92,
+            0
+          ],
+          "hipsRotY": 0,
+          "torsoLeanX": 0,
+          "torsoLeanZ": 0,
+          "velocityImpulse": [
+            0,
+            0.1
+          ],
+          "rightHandPos": [
+            0.46,
+            0.95,
+            -0.35
+          ],
+          "leftHandPos": [
+            -0.38,
+            0.9,
+            -0.35
+          ],
+          "rightFootPos": [
+            0.26,
+            0,
+            -0.25
+          ],
+          "leftFootPos": [
+            -0.26,
+            0,
+            0.25
+          ]
+        }
+      ]
+    },
+    "in_and_out_right": {
+      "duration": 0.45,
+      "keyframes": [
+        {
+          "time": 0,
+          "ballPos": [
+            0.45,
+            0.85,
+            -0.35
+          ],
+          "ballState": "held_right",
+          "hipsPos": [
+            0.05,
+            0.92,
+            0
+          ],
+          "hipsRotY": -0.1,
+          "torsoLeanX": 0.18,
+          "torsoLeanZ": -0.1,
+          "velocityImpulse": [
+            0,
+            -0.8
+          ],
+          "rightHandPos": [
+            0.45,
+            0.92,
+            -0.35
+          ],
+          "leftHandPos": [
+            -0.38,
+            0.85,
+            -0.25
+          ],
+          "rightFootPos": [
+            0.24,
+            0,
+            -0.3
+          ],
+          "leftFootPos": [
+            -0.22,
+            0,
+            0.2
+          ]
+        },
+        {
+          "time": 0.4,
+          "ballPos": [
+            0.04,
+            0.12,
+            -0.52
+          ],
+          "ballState": "bounce_impact",
+          "hipsPos": [
+            -0.08,
+            0.78,
+            -0.05
+          ],
+          "hipsRotY": 0.22,
+          "torsoLeanX": 0.25,
+          "torsoLeanZ": 0.22,
+          "velocityImpulse": [
+            -0.5,
+            -0.9
+          ],
+          "rightHandPos": [
+            0.06,
+            0.62,
+            -0.48
+          ],
+          "leftHandPos": [
+            -0.35,
+            0.75,
+            -0.3
+          ],
+          "rightFootPos": [
+            0.18,
+            0,
+            -0.38
+          ],
+          "leftFootPos": [
+            -0.3,
+            0,
+            -0.25
+          ]
+        },
+        {
+          "time": 0.72,
+          "ballPos": [
+            0.55,
+            0.82,
+            -0.45
+          ],
+          "ballState": "floating_carry",
+          "hipsPos": [
+            0.14,
+            0.84,
+            -0.08
+          ],
+          "hipsRotY": -0.25,
+          "torsoLeanX": 0.26,
+          "torsoLeanZ": -0.25,
+          "velocityImpulse": [
+            1.35,
+            -1.2
+          ],
+          "rightHandPos": [
+            0.58,
+            0.88,
+            -0.45
+          ],
+          "leftHandPos": [
+            -0.35,
+            0.85,
+            -0.25
+          ],
+          "rightFootPos": [
+            0.38,
+            0,
+            -0.45
+          ],
+          "leftFootPos": [
+            -0.15,
+            0,
+            0.2
+          ]
+        },
+        {
+          "time": 1,
+          "ballPos": [
+            0.48,
+            0.86,
+            -0.38
+          ],
+          "ballState": "held_right",
+          "hipsPos": [
+            0.06,
+            0.92,
+            0
+          ],
+          "hipsRotY": -0.12,
+          "torsoLeanX": 0.18,
+          "torsoLeanZ": -0.1,
+          "velocityImpulse": [
+            0.6,
+            -1.1
+          ],
+          "rightHandPos": [
+            0.48,
+            0.93,
+            -0.38
+          ],
+          "leftHandPos": [
+            -0.38,
+            0.85,
+            -0.25
+          ],
+          "rightFootPos": [
+            0.25,
+            0,
+            -0.35
+          ],
+          "leftFootPos": [
+            -0.22,
+            0,
+            0.22
+          ]
+        }
+      ]
+    },
+    "spin_move_right": {
+      "duration": 0.6,
+      "keyframes": [
+        {
+          "time": 0,
+          "ballPos": [
+            0.42,
+            0.85,
+            -0.35
+          ],
+          "ballState": "held_right",
+          "hipsPos": [
+            0,
+            0.88,
+            0
+          ],
+          "hipsRotY": 0,
+          "torsoLeanX": 0.22,
+          "torsoLeanZ": -0.1,
+          "velocityImpulse": [
+            0.2,
+            -1.1
+          ],
+          "rightHandPos": [
+            0.42,
+            0.92,
+            -0.35
+          ],
+          "leftHandPos": [
+            -0.35,
+            0.85,
+            -0.25
+          ],
+          "rightFootPos": [
+            0.22,
+            0,
+            -0.35
+          ],
+          "leftFootPos": [
+            -0.22,
+            0,
+            0.2
+          ]
+        },
+        {
+          "time": 0.33,
+          "ballPos": [
+            0.35,
+            0.78,
+            -0.2
+          ],
+          "ballState": "floating_carry",
+          "hipsPos": [
+            0,
+            0.82,
+            -0.05
+          ],
+          "hipsRotY": 2.1,
+          "torsoLeanX": 0.2,
+          "torsoLeanZ": 0,
+          "velocityImpulse": [
+            0.5,
+            -1.2
+          ],
+          "rightHandPos": [
+            0.36,
+            0.85,
+            -0.2
+          ],
+          "leftHandPos": [
+            -0.32,
+            0.85,
+            -0.25
+          ],
+          "rightFootPos": [
+            0.18,
+            0.05,
+            -0.2
+          ],
+          "leftFootPos": [
+            -0.18,
+            0,
+            0.1
+          ]
+        },
+        {
+          "time": 0.66,
+          "ballPos": [
+            0.35,
+            0.12,
+            -0.25
+          ],
+          "ballState": "bounce_impact",
+          "hipsPos": [
+            0,
+            0.82,
+            -0.08
+          ],
+          "hipsRotY": 4.2,
+          "torsoLeanX": 0.2,
+          "torsoLeanZ": 0,
+          "velocityImpulse": [
+            0.3,
+            -1.3
+          ],
+          "rightHandPos": [
+            0.35,
+            0.65,
+            -0.25
+          ],
+          "leftHandPos": [
+            -0.32,
+            0.85,
+            -0.25
+          ],
+          "rightFootPos": [
+            0.2,
+            0,
+            -0.25
+          ],
+          "leftFootPos": [
+            -0.2,
+            0.05,
+            0.15
+          ]
+        },
+        {
+          "time": 1,
+          "ballPos": [
+            0.46,
+            0.86,
+            -0.38
+          ],
+          "ballState": "held_right",
+          "hipsPos": [
+            0.04,
+            0.92,
+            0
+          ],
+          "hipsRotY": 6.283,
+          "torsoLeanX": 0.18,
+          "torsoLeanZ": -0.08,
+          "velocityImpulse": [
+            0,
+            -1.1
+          ],
+          "rightHandPos": [
+            0.46,
+            0.93,
+            -0.38
+          ],
+          "leftHandPos": [
+            -0.38,
+            0.85,
+            -0.25
+          ],
+          "rightFootPos": [
+            0.24,
+            0,
+            -0.3
+          ],
+          "leftFootPos": [
+            -0.22,
+            0,
+            0.2
+          ]
+        }
+      ]
+    },
+    "snatch_back_right": {
+      "duration": 0.5,
+      "keyframes": [
+        {
+          "time": 0,
+          "ballPos": [
+            0.45,
+            0.85,
+            -0.5
+          ],
+          "ballState": "held_right",
+          "hipsPos": [
+            0.04,
+            0.88,
+            0
+          ],
+          "hipsRotY": -0.1,
+          "torsoLeanX": 0.28,
+          "torsoLeanZ": -0.1,
+          "velocityImpulse": [
+            0,
+            -1
+          ],
+          "rightHandPos": [
+            0.45,
+            0.92,
+            -0.5
+          ],
+          "leftHandPos": [
+            -0.35,
+            0.85,
+            -0.25
+          ],
+          "rightFootPos": [
+            0.22,
+            0,
+            -0.45
+          ],
+          "leftFootPos": [
+            -0.22,
+            0,
+            0.15
+          ]
+        },
+        {
+          "time": 0.42,
+          "ballPos": [
+            0.02,
+            0.12,
+            -0.1
+          ],
+          "ballState": "bounce_impact",
+          "hipsPos": [
+            0,
+            0.74,
+            0.1
+          ],
+          "hipsRotY": 0.25,
+          "torsoLeanX": 0.15,
+          "torsoLeanZ": 0.05,
+          "velocityImpulse": [
+            0,
+            1.45
+          ],
+          "rightHandPos": [
+            0.15,
+            0.58,
+            -0.12
+          ],
+          "leftHandPos": [
+            -0.28,
+            0.62,
+            -0.08
+          ],
+          "rightFootPos": [
+            0.25,
+            0.05,
+            0.3
+          ],
+          "leftFootPos": [
+            -0.24,
+            0,
+            -0.35
+          ]
+        },
+        {
+          "time": 1,
+          "ballPos": [
+            -0.46,
+            0.88,
+            -0.35
+          ],
+          "ballState": "held_left",
+          "hipsPos": [
+            -0.04,
+            0.92,
+            0
+          ],
+          "hipsRotY": 0,
+          "torsoLeanX": 0.05,
+          "torsoLeanZ": 0,
+          "velocityImpulse": [
+            0,
+            0.2
+          ],
+          "rightHandPos": [
+            0.38,
+            0.88,
+            -0.3
+          ],
+          "leftHandPos": [
+            -0.46,
+            0.95,
+            -0.35
+          ],
+          "rightFootPos": [
+            0.25,
+            0,
+            0.25
+          ],
+          "leftFootPos": [
+            -0.25,
+            0,
+            -0.25
+          ]
+        }
+      ]
+    },
+    "triple_threat_jab": {
+      "duration": 0.4,
+      "keyframes": [
+        {
+          "time": 0,
+          "ballPos": [
+            0.32,
+            0.95,
+            -0.32
+          ],
+          "ballState": "gathering",
+          "hipsPos": [
+            0,
+            0.86,
+            0
+          ],
+          "hipsRotY": 0,
+          "torsoLeanX": 0.2,
+          "torsoLeanZ": 0,
+          "velocityImpulse": [
+            0,
+            0
+          ],
+          "rightHandPos": [
+            0.36,
+            0.98,
+            -0.32
+          ],
+          "leftHandPos": [
+            0.22,
+            0.95,
+            -0.36
+          ],
+          "rightFootPos": [
+            0.22,
+            0,
+            -0.15
+          ],
+          "leftFootPos": [
+            -0.22,
+            0,
+            0.15
+          ]
+        },
+        {
+          "time": 0.45,
+          "ballPos": [
+            0.42,
+            0.72,
+            -0.52
+          ],
+          "ballState": "gathering",
+          "hipsPos": [
+            0.08,
+            0.78,
+            -0.08
+          ],
+          "hipsRotY": -0.18,
+          "torsoLeanX": 0.3,
+          "torsoLeanZ": -0.15,
+          "velocityImpulse": [
+            0,
+            -0.2
+          ],
+          "rightHandPos": [
+            0.46,
+            0.76,
+            -0.52
+          ],
+          "leftHandPos": [
+            0.32,
+            0.74,
+            -0.55
+          ],
+          "rightFootPos": [
+            0.34,
+            0,
+            -0.55
+          ],
+          "leftFootPos": [
+            -0.22,
+            0,
+            0.15
+          ]
+        },
+        {
+          "time": 1,
+          "ballPos": [
+            0.32,
+            0.95,
+            -0.32
+          ],
+          "ballState": "gathering",
+          "hipsPos": [
+            0,
+            0.86,
+            0
+          ],
+          "hipsRotY": 0,
+          "torsoLeanX": 0.2,
+          "torsoLeanZ": 0,
+          "velocityImpulse": [
+            0,
+            0
+          ],
+          "rightHandPos": [
+            0.36,
+            0.98,
+            -0.32
+          ],
+          "leftHandPos": [
+            0.22,
+            0.95,
+            -0.36
+          ],
+          "rightFootPos": [
+            0.22,
+            0,
+            -0.15
+          ],
+          "leftFootPos": [
+            -0.22,
+            0,
+            0.15
+          ]
+        }
+      ]
+    },
+    "jump_shot_right": {
+      "duration": 0.85,
+      "keyframes": [
+        {
+          "time": 0,
+          "ballPos": [
+            0.2,
+            0.82,
+            -0.38
+          ],
+          "ballState": "gathering",
+          "hipsPos": [
+            0,
+            0.76,
+            0
+          ],
+          "hipsRotY": 0.05,
+          "torsoLeanX": 0.22,
+          "torsoLeanZ": 0,
+          "velocityImpulse": [
+            0,
+            0
+          ],
+          "rightHandPos": [
+            0.24,
+            0.85,
+            -0.38
+          ],
+          "leftHandPos": [
+            0.08,
+            0.84,
+            -0.4
+          ],
+          "rightFootPos": [
+            0.2,
+            0,
+            -0.2
+          ],
+          "leftFootPos": [
+            -0.2,
+            0,
+            0.15
+          ]
+        },
+        {
+          "time": 0.45,
+          "ballPos": [
+            0.16,
+            1.98,
+            -0.25
+          ],
+          "ballState": "set_point",
+          "hipsPos": [
+            0,
+            1.32,
+            0
+          ],
+          "hipsRotY": 0.05,
+          "torsoLeanX": -0.05,
+          "torsoLeanZ": 0,
+          "velocityImpulse": [
+            0,
+            0
+          ],
+          "rightHandPos": [
+            0.18,
+            1.92,
+            -0.24
+          ],
+          "leftHandPos": [
+            0.04,
+            1.94,
+            -0.28
+          ],
+          "rightFootPos": [
+            0.18,
+            0.35,
+            -0.15
+          ],
+          "leftFootPos": [
+            -0.18,
+            0.32,
+            0.1
+          ]
+        },
+        {
+          "time": 0.72,
+          "ballPos": [
+            0.16,
+            2.28,
+            -0.45
+          ],
+          "ballState": "released",
+          "hipsPos": [
+            0,
+            1.42,
+            0
+          ],
+          "hipsRotY": 0.05,
+          "torsoLeanX": -0.08,
+          "torsoLeanZ": 0,
+          "velocityImpulse": [
+            0,
+            0
+          ],
+          "rightHandPos": [
+            0.16,
+            2.22,
+            -0.42
+          ],
+          "leftHandPos": [
+            0.02,
+            2.02,
+            -0.32
+          ],
+          "rightFootPos": [
+            0.18,
+            0.42,
+            -0.18
+          ],
+          "leftFootPos": [
+            -0.18,
+            0.38,
+            0.12
+          ]
+        },
+        {
+          "time": 1,
+          "ballPos": [
+            0.16,
+            2.28,
+            -0.45
+          ],
+          "ballState": "released",
+          "hipsPos": [
+            0,
+            0.92,
+            0
+          ],
+          "hipsRotY": 0,
+          "torsoLeanX": 0,
+          "torsoLeanZ": 0,
+          "velocityImpulse": [
+            0,
+            0
+          ],
+          "rightHandPos": [
+            0.22,
+            1.55,
+            -0.35
+          ],
+          "leftHandPos": [
+            -0.22,
+            1.35,
+            -0.25
+          ],
+          "rightFootPos": [
+            0.2,
+            0,
+            -0.15
+          ],
+          "leftFootPos": [
+            -0.2,
+            0,
+            0.15
+          ]
+        }
+      ]
+    },
+    "fadeaway_shot_right": {
+      "duration": 0.95,
+      "keyframes": [
+        {
+          "time": 0,
+          "ballPos": [
+            0.2,
+            0.8,
+            -0.35
+          ],
+          "ballState": "gathering",
+          "hipsPos": [
+            0,
+            0.74,
+            0
+          ],
+          "hipsRotY": 0.1,
+          "torsoLeanX": 0.18,
+          "torsoLeanZ": 0,
+          "velocityImpulse": [
+            0,
+            0.3
+          ],
+          "rightHandPos": [
+            0.24,
+            0.84,
+            -0.35
+          ],
+          "leftHandPos": [
+            0.08,
+            0.82,
+            -0.38
+          ],
+          "rightFootPos": [
+            0.2,
+            0,
+            -0.15
+          ],
+          "leftFootPos": [
+            -0.2,
+            0,
+            0.2
+          ]
+        },
+        {
+          "time": 0.45,
+          "ballPos": [
+            0.15,
+            2.02,
+            -0.15
+          ],
+          "ballState": "set_point",
+          "hipsPos": [
+            0,
+            1.3,
+            0.15
+          ],
+          "hipsRotY": 0.1,
+          "torsoLeanX": -0.28,
+          "torsoLeanZ": 0,
+          "velocityImpulse": [
+            0,
+            1.1
+          ],
+          "rightHandPos": [
+            0.18,
+            1.96,
+            -0.15
+          ],
+          "leftHandPos": [
+            0.04,
+            1.98,
+            -0.18
+          ],
+          "rightFootPos": [
+            0.18,
+            0.35,
+            -0.25
+          ],
+          "leftFootPos": [
+            -0.18,
+            0.3,
+            0.15
+          ]
+        },
+        {
+          "time": 0.75,
+          "ballPos": [
+            0.15,
+            2.25,
+            -0.32
+          ],
+          "ballState": "released",
+          "hipsPos": [
+            0,
+            1.38,
+            0.25
+          ],
+          "hipsRotY": 0.1,
+          "torsoLeanX": -0.35,
+          "torsoLeanZ": 0,
+          "velocityImpulse": [
+            0,
+            0.6
+          ],
+          "rightHandPos": [
+            0.16,
+            2.2,
+            -0.3
+          ],
+          "leftHandPos": [
+            0.02,
+            1.98,
+            -0.2
+          ],
+          "rightFootPos": [
+            0.18,
+            0.4,
+            -0.3
+          ],
+          "leftFootPos": [
+            -0.18,
+            0.35,
+            0.25
+          ]
+        },
+        {
+          "time": 1,
+          "ballPos": [
+            0.15,
+            2.25,
+            -0.32
+          ],
+          "ballState": "released",
+          "hipsPos": [
+            0,
+            0.92,
+            0
+          ],
+          "hipsRotY": 0,
+          "torsoLeanX": -0.1,
+          "torsoLeanZ": 0,
+          "velocityImpulse": [
+            0,
+            0
+          ],
+          "rightHandPos": [
+            0.22,
+            1.5,
+            -0.3
+          ],
+          "leftHandPos": [
+            -0.22,
+            1.3,
+            -0.2
+          ],
+          "rightFootPos": [
+            0.2,
+            0,
+            -0.15
+          ],
+          "leftFootPos": [
+            -0.2,
+            0,
+            0.2
+          ]
+        }
+      ]
+    },
+    "finger_roll_layup_right": {
+      "duration": 0.8,
+      "keyframes": [
+        {
+          "time": 0,
+          "ballPos": [
+            0.25,
+            0.95,
+            -0.45
+          ],
+          "ballState": "gathering",
+          "hipsPos": [
+            0,
+            0.85,
+            0
+          ],
+          "hipsRotY": 0,
+          "torsoLeanX": 0.25,
+          "torsoLeanZ": 0,
+          "velocityImpulse": [
+            0,
+            -1.4
+          ],
+          "rightHandPos": [
+            0.28,
+            0.95,
+            -0.45
+          ],
+          "leftHandPos": [
+            0.12,
+            0.95,
+            -0.48
+          ],
+          "rightFootPos": [
+            0.2,
+            0.15,
+            0.2
+          ],
+          "leftFootPos": [
+            -0.2,
+            0,
+            -0.35
+          ]
+        },
+        {
+          "time": 0.4,
+          "ballPos": [
+            0.24,
+            1.75,
+            -0.48
+          ],
+          "ballState": "set_point",
+          "hipsPos": [
+            0,
+            1.45,
+            -0.05
+          ],
+          "hipsRotY": -0.1,
+          "torsoLeanX": 0.15,
+          "torsoLeanZ": -0.08,
+          "velocityImpulse": [
+            0,
+            -1.2
+          ],
+          "rightHandPos": [
+            0.25,
+            1.7,
+            -0.48
+          ],
+          "leftHandPos": [
+            -0.25,
+            1.5,
+            -0.35
+          ],
+          "rightFootPos": [
+            0.22,
+            0.65,
+            -0.35
+          ],
+          "leftFootPos": [
+            -0.2,
+            0.35,
+            0.15
+          ]
+        },
+        {
+          "time": 0.68,
+          "ballPos": [
+            0.25,
+            2.35,
+            -0.52
+          ],
+          "ballState": "released",
+          "hipsPos": [
+            0,
+            1.58,
+            -0.08
+          ],
+          "hipsRotY": -0.15,
+          "torsoLeanX": 0.1,
+          "torsoLeanZ": -0.1,
+          "velocityImpulse": [
+            0,
+            -0.8
+          ],
+          "rightHandPos": [
+            0.25,
+            2.28,
+            -0.5
+          ],
+          "leftHandPos": [
+            -0.3,
+            1.45,
+            -0.3
+          ],
+          "rightFootPos": [
+            0.22,
+            0.72,
+            -0.35
+          ],
+          "leftFootPos": [
+            -0.2,
+            0.45,
+            0.15
+          ]
+        },
+        {
+          "time": 1,
+          "ballPos": [
+            0.25,
+            2.35,
+            -0.52
+          ],
+          "ballState": "released",
+          "hipsPos": [
+            0,
+            0.92,
+            0
+          ],
+          "hipsRotY": 0,
+          "torsoLeanX": 0.1,
+          "torsoLeanZ": 0,
+          "velocityImpulse": [
+            0,
+            -0.2
+          ],
+          "rightHandPos": [
+            0.25,
+            1.4,
+            -0.3
+          ],
+          "leftHandPos": [
+            -0.25,
+            1.25,
+            -0.25
+          ],
+          "rightFootPos": [
+            0.2,
+            0,
+            -0.2
+          ],
+          "leftFootPos": [
+            -0.2,
+            0,
+            0.2
+          ]
+        }
+      ]
+    },
+    "tomahawk_dunk_right": {
+      "duration": 0.9,
+      "keyframes": [
+        {
+          "time": 0,
+          "ballPos": [
+            0.25,
+            0.85,
+            -0.45
+          ],
+          "ballState": "gathering",
+          "hipsPos": [
+            0,
+            0.75,
+            0
+          ],
+          "hipsRotY": 0,
+          "torsoLeanX": 0.3,
+          "torsoLeanZ": 0,
+          "velocityImpulse": [
+            0,
+            -1.6
+          ],
+          "rightHandPos": [
+            0.28,
+            0.85,
+            -0.45
+          ],
+          "leftHandPos": [
+            0.1,
+            0.85,
+            -0.48
+          ],
+          "rightFootPos": [
+            0.22,
+            0,
+            -0.35
+          ],
+          "leftFootPos": [
+            -0.22,
+            0,
+            -0.3
+          ]
+        },
+        {
+          "time": 0.45,
+          "ballPos": [
+            0.22,
+            2.35,
+            0.25
+          ],
+          "ballState": "set_point",
+          "hipsPos": [
+            0,
+            1.75,
+            -0.05
+          ],
+          "hipsRotY": -0.2,
+          "torsoLeanX": -0.25,
+          "torsoLeanZ": -0.1,
+          "velocityImpulse": [
+            0,
+            -1.4
+          ],
+          "rightHandPos": [
+            0.24,
+            2.38,
+            0.28
+          ],
+          "leftHandPos": [
+            -0.35,
+            1.85,
+            -0.35
+          ],
+          "rightFootPos": [
+            0.22,
+            0.85,
+            0.15
+          ],
+          "leftFootPos": [
+            -0.22,
+            0.8,
+            0.2
+          ]
+        },
+        {
+          "time": 0.78,
+          "ballPos": [
+            0.05,
+            2.95,
+            -0.55
+          ],
+          "ballState": "released",
+          "hipsPos": [
+            0,
+            1.85,
+            -0.1
+          ],
+          "hipsRotY": 0,
+          "torsoLeanX": 0.35,
+          "torsoLeanZ": 0,
+          "velocityImpulse": [
+            0,
+            -0.6
+          ],
+          "rightHandPos": [
+            0.08,
+            2.98,
+            -0.52
+          ],
+          "leftHandPos": [
+            -0.35,
+            1.75,
+            -0.3
+          ],
+          "rightFootPos": [
+            0.2,
+            0.95,
+            -0.25
+          ],
+          "leftFootPos": [
+            -0.2,
+            0.9,
+            -0.2
+          ]
+        },
+        {
+          "time": 1,
+          "ballPos": [
+            0.05,
+            2.95,
+            -0.55
+          ],
+          "ballState": "released",
+          "hipsPos": [
+            0,
+            0.92,
+            0
+          ],
+          "hipsRotY": 0,
+          "torsoLeanX": 0.15,
+          "torsoLeanZ": 0,
+          "velocityImpulse": [
+            0,
+            0
+          ],
+          "rightHandPos": [
+            0.25,
+            1.3,
+            -0.3
+          ],
+          "leftHandPos": [
+            -0.25,
+            1.3,
+            -0.3
+          ],
+          "rightFootPos": [
+            0.22,
+            0,
+            -0.2
+          ],
+          "leftFootPos": [
+            -0.22,
+            0,
+            0.2
+          ]
+        }
+      ]
+    },
+    "t_pose_bind": {
+      "duration": 0.5,
+      "loop": false,
+      "keyframes": [
+        {
+          "time": 0,
+          "ballPos": [
+            0.55,
+            0.85,
+            0
+          ],
+          "ballState": "held_right",
+          "hipsPos": [
+            0,
+            0.92,
+            0
+          ],
+          "hipsRotY": 0,
+          "torsoLeanX": 0,
+          "torsoLeanZ": 0,
+          "velocityImpulse": [
+            0,
+            0
+          ],
+          "rightHandPos": [
+            0.77,
+            1.44,
+            0
+          ],
+          "leftHandPos": [
+            -0.77,
+            1.44,
+            0
+          ],
+          "rightFootPos": [
+            0.14,
+            0,
+            0
+          ],
+          "leftFootPos": [
+            -0.14,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 1,
+          "ballPos": [
+            0.55,
+            0.85,
+            0
+          ],
+          "ballState": "held_right",
+          "hipsPos": [
+            0,
+            0.92,
+            0
+          ],
+          "hipsRotY": 0,
+          "torsoLeanX": 0,
+          "torsoLeanZ": 0,
+          "velocityImpulse": [
+            0,
+            0
+          ],
+          "rightHandPos": [
+            0.77,
+            1.44,
+            0
+          ],
+          "leftHandPos": [
+            -0.77,
+            1.44,
+            0
+          ],
+          "rightFootPos": [
+            0.14,
+            0,
+            0
+          ],
+          "leftFootPos": [
+            -0.14,
+            0,
+            0
+          ]
+        }
+      ]
+    }
   }
 }
