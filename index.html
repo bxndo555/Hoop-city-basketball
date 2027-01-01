@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Hoop City Basketball — Animation Test</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151d;color:#f4f6fa;font:14px system-ui,sans-serif;overflow:hidden}
+#hud{position:fixed;z-index:2;inset:12px 12px auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
+button{pointer-events:auto;border:1px solid #526174;background:#202b39;color:white;border-radius:9px;padding:9px 12px;font-weight:600}
+button:active{background:#365477}#title{font-weight:800;font-size:17px;margin-right:8px}#status{background:#172331dd;border:1px solid #405168;padding:8px 10px;border-radius:8px}
+#hint{position:fixed;bottom:10px;left:10px;right:10px;text-align:center;color:#d2d9e2;background:#10151dcc;padding:9px;border-radius:8px;pointer-events:none}
+canvas{display:block}
+</style>
+</head>
+<body>
+<div id="hud"><span id="title">HOOP CITY • ANIMATION TEST</span><span id="status">Loading Three.js…</span>
+<div id="buttons"></div></div>
+<div id="hint">Tap an animation above. Drag to rotate camera • pinch/scroll to zoom. This is an animation test scene, not the finished basketball game.</div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from "three";
+import presets from "./src/animation-presets.json" with { type: "json" };
+import { DribbleAnimationController } from "./src/dribble-animation-controller.js";
+
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x121b27);scene.fog=new THREE.Fog(0x121b27,18,42);
+const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,100);camera.position.set(5.8,4.2,7.5);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xdceaff,0x38404a,2));
+const key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(4,9,5);key.castShadow=true;scene.add(key);
+const court=new THREE.Mesh(new THREE.PlaneGeometry(16,12),new THREE.MeshStandardMaterial({color:0x28533d,roughness:.9}));court.rotation.x=-Math.PI/2;court.receiveShadow=true;scene.add(court);
+const lineMat=new THREE.MeshBasicMaterial({color:0xe8e4d2});
+function line(points){const g=new THREE.BufferGeometry().setFromPoints(points.map(p=>new THREE.Vector3(...p)));scene.add(new THREE.Line(g,lineMat))}
+line([[-7.5,.015,-5.5],[7.5,.015,-5.5],[7.5,.015,5.5],[-7.5,.015,5.5],[-7.5,.015,-5.5]]);
+const circle=new THREE.Mesh(new THREE.TorusGeometry(1.8,.025,8,64),lineMat);circle.rotation.x=Math.PI/2;circle.position.y=.025;scene.add(circle);
+const root=new THREE.Group();scene.add(root);
+const skin=new THREE.MeshStandardMaterial({color:0x9b6848,roughness:.8}),jersey=new THREE.MeshStandardMaterial({color:0x1b7ed0,roughness:.65}),shorts=new THREE.MeshStandardMaterial({color:0x182c54}),shoe=new THREE.MeshStandardMaterial({color:0xe8e8e8}),ballMat=new THREE.MeshStandardMaterial({color:0xd87928,roughness:.8});
+function capsule(parent,radius,length,mat,x,y,z){const mesh=new THREE.Mesh(new THREE.CapsuleGeometry(radius,length,4,8),mat);mesh.position.set(x,y,z);mesh.castShadow=true;parent.add(mesh);return mesh}
+const hips=new THREE.Group();hips.position.set(0,.92,0);root.add(hips);
+const pelvis=new THREE.Mesh(new THREE.BoxGeometry(.55,.28,.32),shorts);pelvis.castShadow=true;hips.add(pelvis);
+const torso=new THREE.Group();hips.add(torso);capsule(torso,.27,.62,jersey,0,.48,0);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.19,20,16),skin);head.position.set(0,.99,0);head.castShadow=true;torso.add(head);
+const leftArm=new THREE.Group();leftArm.position.set(-.32,.78,0);hips.add(leftArm);capsule(leftArm,.09,.42,skin,0,-.2,0);
+const rightArm=new THREE.Group();rightArm.position.set(.32,.78,0);hips.add(rightArm);capsule(rightArm,.09,.42,skin,0,-.2,0);
+const leftLeg=new THREE.Group();leftLeg.position.set(-.17,-.25,0);hips.add(leftLeg);capsule(leftLeg,.12,.55,shorts,0,-.25,0);capsule(leftLeg,.105,.45,shoe,0,-.68,-.05);
+const rightLeg=new THREE.Group();rightLeg.position.set(.17,-.25,0);hips.add(rightLeg);capsule(rightLeg,.12,.55,shorts,0,-.25,0);capsule(rightLeg,.105,.45,shoe,0,-.68,-.05);
+const ball=new THREE.Mesh(new THREE.SphereGeometry(.16,24,18),ballMat);ball.position.set(.45,.85,-.35);ball.castShadow=true;root.add(ball);
+const seamMat=new THREE.MeshBasicMaterial({color:0x27170e});const seam=new THREE.Mesh(new THREE.TorusGeometry(.16,.008,6,32),seamMat);seam.rotation.y=Math.PI/2;ball.add(seam);
+const rig={root,hips,torso,ball,leftArm,rightArm,leftLeg,rightLeg};
+const status=document.querySelector("#status");
+const controller=new DribbleAnimationController({rig,onImpulse:()=>{},onBounceImpact:()=>{status.textContent="Bounce impact";},onBallReleased:()=>{status.textContent="Ball release pose";}});
+const buttons=document.querySelector("#buttons");
+const labels={"idle_dribble_right":"Idle","sprint_dribble_right":"Sprint","moving_crossover_right_to_left":"Crossover","moving_behind_the_back_left_to_right":"Behind back","moving_hesi_right":"Hesi","between_the_legs_right_to_left":"Between legs","moving_step_back_right":"Step back","in_and_out_right":"In & out","spin_move_right":"Spin","snatch_back_right":"Snatch back","triple_threat_jab":"Triple threat","jump_shot_right":"Jump shot","fadeaway_shot_right":"Fadeaway","finger_roll_layup_right":"Layup","tomahawk_dunk_right":"Dunk"};
+for(const [name,label] of Object.entries(labels)){const b=document.createElement("button");b.textContent=label;b.onclick=()=>{controller.play(presets.animations[name],{loop:name.startsWith("idle_")||name.startsWith("sprint_")});status.textContent="Playing: "+label;};buttons.appendChild(b);}
+controller.play(presets.animations.idle_dribble_right,{loop:true});status.textContent="Ready — choose a move";
+let dragging=false,lastX=0,lastY=0,theta=.66,phi=1.05,radius=9;
+renderer.domElement.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
+renderer.domElement.addEventListener("pointerup",()=>dragging=false);
+renderer.domElement.addEventListener("pointermove",e=>{if(!dragging)return;theta-=(e.clientX-lastX)*.008;phi=Math.max(.25,Math.min(1.45,phi+(e.clientY-lastY)*.006));lastX=e.clientX;lastY=e.clientY});
+renderer.domElement.addEventListener("wheel",e=>{radius=Math.max(4,Math.min(16,radius+e.deltaY*.008))},{passive:true});
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);const dt=clock.getDelta();controller.update(dt);camera.position.set(Math.sin(theta)*radius,2+Math.sin(phi)*radius*.48,Math.cos(theta)*radius);camera.lookAt(0,1.05,0);renderer.render(scene,camera)}
+animate();addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script>
+</body></html>
