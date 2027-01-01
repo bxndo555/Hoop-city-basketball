@@ -1,0 +1,12 @@
+name: ChatGPT CodeReviewer
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ChatGPT CodeReviewer
+        uses: anc95/ChatGPT-CodeReview@v1.0.24
