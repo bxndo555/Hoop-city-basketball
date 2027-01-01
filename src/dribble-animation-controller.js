@@ -117,6 +117,7 @@ export class DribbleAnimationController {
   _applyPose(pose) {
     const refs = this._refs();
     for (const [key, object] of Object.entries(refs)) {
+      if (key === "ball") continue; // DribbleBallController owns live ball positioning.
       const value = pose[key + "Pos"];
       if (object?.position && Array.isArray(value)) object.position.set(value[0], value[1], value[2]);
     }
