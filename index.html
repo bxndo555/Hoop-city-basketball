@@ -9,7 +9,7 @@
 .panel{background:#101820dc;border:1px solid #ffffff2c;border-radius:12px;padding:9px 12px;backdrop-filter:blur(8px)}#brand{font-weight:900;letter-spacing:1.2px;font-size:15px}#score{font-size:20px;font-weight:900}#message{font-size:12px;color:#c8d4df;margin-top:2px}
 #controls{position:fixed;z-index:4;inset:auto 0 max(12px,env(safe-area-inset-bottom)) 0;display:flex;justify-content:space-between;align-items:end;padding:0 14px;pointer-events:none}
 #stick{width:128px;height:128px;border-radius:50%;border:2px solid #ffffff75;background:#172b3bbd;position:relative;pointer-events:auto;touch-action:none}
-#nub{position:absolute;width:48px;height:48px;left:38px;top:38px;border-radius:50%;background:#d9e8f2;border:2px solid #fff;opacity:.9;pointer-events:none}
+#nub{position:absolute;width:48px;height:48px;left:38px;top:38px;border-radius:50%;background:#d9e8f2;border:2px solid #fff;opacity:.9;pointer-events:none}\n#dribbleStick{position:fixed;z-index:5;right:18px;bottom:190px;width:116px;height:116px;border-radius:50%;border:2px solid #f4c76b99;background:#172b3bd9;display:flex;align-items:center;justify-content:center;touch-action:none;pointer-events:auto;box-shadow:0 3px 16px #0006}\n#dribbleNub{width:44px;height:44px;border-radius:50%;background:#f4c76b;border:2px solid #fff;pointer-events:none;opacity:.95}\n#dribbleLabel{position:absolute;bottom:-21px;font-size:10px;font-weight:900;letter-spacing:1px;color:#fff;text-shadow:0 1px 3px #000}\n@media(min-width:800px){#dribbleStick{right:34px;bottom:190px;width:124px;height:124px}}
 #actions{display:grid;grid-template-columns:repeat(2, minmax(68px,86px));gap:9px;pointer-events:auto}
 button{border:1px solid #ffffff70;background:#172b3be8;color:white;border-radius:13px;padding:13px 8px;font-weight:800;min-height:48px;touch-action:none}
 button:active{background:#28669b}#shoot{grid-column:span 2;background:#1477ba}#meter{height:8px;background:#ffffff35;border-radius:10px;overflow:hidden;margin-top:7px}#meterfill{height:100%;width:0;background:#f5d34c}
@@ -20,7 +20,7 @@ button:active{background:#28669b}#shoot{grid-column:span 2;background:#1477ba}#m
 <body>
 <div id="top"><div class="panel"><div id="brand">HOOP CITY BASKETBALL</div><div id="message">Move to the basket and score.</div></div><div class="panel"><div id="score">0 PTS</div><div id="clock">00:00</div></div></div>
 <div id="help">Move: WASD / left stick · Dribble: move stick + moves · Shoot: hold then release</div>
-<div id="controls"><div id="stick"><div id="nub"></div></div><div id="actions"><button id="cross">CROSS</button><button id="spin">SPIN</button><button id="step">STEP BACK</button><button id="layup">LAYUP</button><button id="shoot">HOLD TO SHOOT<div id="meter"><div id="meterfill"></div></div></button></div></div>
+<div id="controls"><div id="stick" aria-label="Movement joystick"><div id="nub"></div></div><div id="dribbleStick" aria-label="Dribble move joystick"><div id="dribbleNub"></div><span id="dribbleLabel">DRIBBLE</span></div><div id="actions"><button id="cross">CROSS</button><button id="spin">SPIN</button><button id="step">STEP BACK</button><button id="layup">LAYUP</button><button id="shoot">HOLD TO SHOOT<div id="meter"><div id="meterfill"></div></div></button></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from "three";
@@ -101,6 +101,22 @@ stick.addEventListener("pointerdown",e=>{pointer=e.pointerId;origin={x:e.clientX
 stick.addEventListener("pointermove",e=>{if(e.pointerId!==pointer)return;const dx=e.clientX-origin.x,dy=e.clientY-origin.y,r=43,l=Math.hypot(dx,dy),s=Math.min(1,r/(l||1));move={x:dx*s/r,y:-dy*s/r};nub.style.transform="translate("+dx*s+"px,"+dy*s+"px)"});
 function endStick(e){if(e.pointerId!==pointer)return;pointer=null;move={x:0,y:0};nub.style.transform=""}
 stick.addEventListener("pointerup",endStick);stick.addEventListener("pointercancel",endStick);
+
+// Right-side skill joystick: flick in a direction to trigger a dribble move.
+const dribbleStick=$("dribbleStick"),dribbleNub=$("dribbleNub");
+let dribblePointer=null,dribbleOrigin=null,lastDribbleAt=0;
+function triggerDribble(dx,dy){
+ const now=performance.now();if(now-lastDribbleAt<420)return;lastDribbleAt=now;
+ const ax=Math.abs(dx),ay=Math.abs(dy);let name,label;
+ if(ax>ay){if(dx<0){name="moving_crossover_right_to_left";label="CROSSOVER"}else{name="moving_behind_the_back_left_to_right";label="BEHIND THE BACK"}}
+ else if(dy<0){name="moving_hesi_right";label="HESITATION"}
+ else{name="moving_step_back_right";label="STEP BACK"}
+ if(controller&&!ballFlight&&!charging){play(name,false);message(label)}
+}
+dribbleStick.addEventListener("pointerdown",e=>{e.preventDefault();dribblePointer=e.pointerId;dribbleOrigin={x:e.clientX,y:e.clientY};dribbleStick.setPointerCapture(dribblePointer);});
+dribbleStick.addEventListener("pointermove",e=>{if(e.pointerId!==dribblePointer)return;e.preventDefault();const dx=e.clientX-dribbleOrigin.x,dy=e.clientY-dribbleOrigin.y,r=34,l=Math.hypot(dx,dy),s=Math.min(1,r/(l||1));dribbleNub.style.transform="translate("+dx*s+"px,"+dy*s+"px)";if(l>24)triggerDribble(dx,dy)});
+function endDribbleStick(e){if(e.pointerId!==dribblePointer)return;dribblePointer=null;dribbleNub.style.transform=""}
+dribbleStick.addEventListener("pointerup",endDribbleStick);dribbleStick.addEventListener("pointercancel",endDribbleStick);
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed+=dt;if(controller)controller.update(dt);if(charging){shotCharge=Math.min(1,shotCharge+dt*.72);$("meterfill").style.width=(shotCharge*100)+"%"}if(scoredCooldown>0)scoredCooldown-=dt;
 const v=inputMove();currentSpeed=Math.hypot(v.x,v.y)>.08&&!ballFlight?speed*Math.min(1,Math.hypot(v.x,v.y)):0;if(currentSpeed>.08){const dir=new THREE.Vector3(v.x,0,-v.y);root.position.addScaledVector(dir,speed*dt);root.rotation.y=Math.atan2(-dir.x,-dir.z);if(controller&&Math.random()<.08)play("sprint_dribble_right",true)}if(bindPoseTimer>0){bindPoseTimer-=dt;if(bindPoseTimer<=0)play("idle_dribble_right",true)}
 root.position.x=THREE.MathUtils.clamp(root.position.x,-8.2,8.2);root.position.z=THREE.MathUtils.clamp(root.position.z,-10.2,10.2);
