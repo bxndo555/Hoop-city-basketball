@@ -104,7 +104,7 @@ stick.addEventListener("pointerup",endStick);stick.addEventListener("pointercanc
 
 // Right-side skill joystick: flick in a direction to trigger a dribble move.
 const dribbleStick=$("dribbleStick"),dribbleNub=$("dribbleNub");
-let dribblePointer=null,dribbleOrigin=null,lastDribbleAt=0;
+let dribblePointer=null,dribbleOrigin=null,lastDribbleAt=0,dribbleGestureFired=false;
 function triggerDribble(dx,dy){
  const now=performance.now();if(now-lastDribbleAt<420)return;lastDribbleAt=now;
  const ax=Math.abs(dx),ay=Math.abs(dy);let name,label;
@@ -113,8 +113,8 @@ function triggerDribble(dx,dy){
  else{name="moving_step_back_right";label="STEP BACK"}
  if(controller&&!ballFlight&&!charging){play(name,false);message(label)}
 }
-dribbleStick.addEventListener("pointerdown",e=>{e.preventDefault();dribblePointer=e.pointerId;dribbleOrigin={x:e.clientX,y:e.clientY};dribbleStick.setPointerCapture(dribblePointer);});
-dribbleStick.addEventListener("pointermove",e=>{if(e.pointerId!==dribblePointer)return;e.preventDefault();const dx=e.clientX-dribbleOrigin.x,dy=e.clientY-dribbleOrigin.y,r=34,l=Math.hypot(dx,dy),s=Math.min(1,r/(l||1));dribbleNub.style.transform="translate("+dx*s+"px,"+dy*s+"px)";if(l>24)triggerDribble(dx,dy)});
+dribbleStick.addEventListener("pointerdown",e=>{e.preventDefault();dribblePointer=e.pointerId;dribbleOrigin={x:e.clientX,y:e.clientY};dribbleGestureFired=false;dribbleStick.setPointerCapture(dribblePointer);});
+dribbleStick.addEventListener("pointermove",e=>{if(e.pointerId!==dribblePointer)return;e.preventDefault();const dx=e.clientX-dribbleOrigin.x,dy=e.clientY-dribbleOrigin.y,r=34,l=Math.hypot(dx,dy),s=Math.min(1,r/(l||1));dribbleNub.style.transform="translate("+dx*s+"px,"+dy*s+"px)";if(l>24&&!dribbleGestureFired){triggerDribble(dx,dy);dribbleGestureFired=true}});
 function endDribbleStick(e){if(e.pointerId!==dribblePointer)return;dribblePointer=null;dribbleNub.style.transform=""}
 dribbleStick.addEventListener("pointerup",endDribbleStick);dribbleStick.addEventListener("pointercancel",endDribbleStick);
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed+=dt;if(controller)controller.update(dt);if(charging){shotCharge=Math.min(1,shotCharge+dt*.72);$("meterfill").style.width=(shotCharge*100)+"%"}if(scoredCooldown>0)scoredCooldown-=dt;
