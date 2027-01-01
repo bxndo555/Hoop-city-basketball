@@ -25,6 +25,7 @@ button:active{background:#28669b}#shoot{grid-column:span 2;background:#1477ba}#m
 <script type="module">
 import * as THREE from "three";
 import {DribbleAnimationController} from "./src/dribble-animation-controller.js";
+import {DribbleBallController} from "./src/dribble-ball-controller.js";
 const $=id=>document.getElementById(id), status=$("message");
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x8bb6d0);scene.fog=new THREE.Fog(0x8bb6d0,28,65);
 const camera=new THREE.PerspectiveCamera(52,innerWidth/innerHeight,.1,120);
@@ -47,21 +48,40 @@ const rim=new THREE.Mesh(new THREE.TorusGeometry(.47,.035,10,48),mat(0xe34b32));
 const net=new THREE.Group();for(let i=0;i<12;i++){const a=i*Math.PI/6;const x=Math.cos(a),z=Math.sin(a);const pts=[new THREE.Vector3(x*.44,3.02,.72+z*.44),new THREE.Vector3(x*.25,2.55,.72+z*.25)];const n=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xffffff}));hoop.add(n)}
 const root=new THREE.Group();scene.add(root);
 const skin=mat(0x9a684c), jersey=mat(0x1267a4), shorts=mat(0x152e50), shoes=mat(0xf1f1e9), orange=mat(0xd87928,.6);
-function capsule(parent,r,l,m,x,y,z){const o=new THREE.Mesh(new THREE.CapsuleGeometry(r,l,4,8),m);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o}
-const hips=new THREE.Group();hips.position.set(0,.95,0);root.add(hips);const pelvis=new THREE.Mesh(new THREE.BoxGeometry(.56,.28,.34),shorts);hips.add(pelvis);
-const torso=new THREE.Group();hips.add(torso);capsule(torso,.27,.62,jersey,0,.48,0);
-const head=new THREE.Mesh(new THREE.SphereGeometry(.19,20,16),skin);head.position.set(0,1,0);torso.add(head);
-const leftArm=new THREE.Group();leftArm.position.set(-.34,.76,0);hips.add(leftArm);capsule(leftArm,.09,.43,skin,0,-.2,0);
-const rightArm=new THREE.Group();rightArm.position.set(.34,.76,0);hips.add(rightArm);capsule(rightArm,.09,.43,skin,0,-.2,0);
-const leftLeg=new THREE.Group();leftLeg.position.set(-.17,-.18,0);hips.add(leftLeg);capsule(leftLeg,.12,.5,shorts,0,-.25,0);capsule(leftLeg,.105,.42,shoes,0,-.67,-.05);
-const rightLeg=new THREE.Group();rightLeg.position.set(.17,-.18,0);hips.add(rightLeg);capsule(rightLeg,.12,.5,shorts,0,-.25,0);capsule(rightLeg,.105,.42,shoes,0,-.67,-.05);
-const ball=new THREE.Mesh(new THREE.SphereGeometry(.16,24,18),orange);ball.castShadow=true;root.add(ball);
+function capsule(parent,r,l,m,x,y,z){const o=new THREE.Mesh(new THREE.CapsuleGeometry(r,l,5,10),m);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o;}
+
+// New bind-pose rig: hips, torso, hands and feet use player-root local coordinates.
+const hips=new THREE.Group();hips.position.set(0,.92,0);root.add(hips);
+const pelvis=new THREE.Mesh(new THREE.BoxGeometry(.56,.28,.34),shorts);pelvis.castShadow=true;hips.add(pelvis);
+const torso=new THREE.Group();hips.add(torso);
+capsule(torso,.29,.66,jersey,0,.48,0);
+const chest=new THREE.Mesh(new THREE.BoxGeometry(.55,.38,.34),jersey);chest.position.set(0,.5,0);chest.castShadow=true;torso.add(chest);
+const neck=new THREE.Mesh(new THREE.CylinderGeometry(.075,.09,.13,12),skin);neck.position.y=.88;torso.add(neck);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.2,24,18),skin);head.position.set(0,1.13,0);head.castShadow=true;torso.add(head);
+const hair=new THREE.Mesh(new THREE.SphereGeometry(.205,18,12,0,Math.PI*2,0,Math.PI*.48),mat(0x171717));hair.position.set(0,1.19,0);torso.add(hair);
+
+function makeArm(side){
+ const hand=new THREE.Group();hand.position.set(side*.77,1.44,0);root.add(hand);
+ capsule(hand,.085,.55,skin,0,-.29,0);
+ const shoulder=new THREE.Mesh(new THREE.SphereGeometry(.12,14,12),jersey);shoulder.position.set(-side*.38,-.34,0);hand.add(shoulder);
+ const palm=new THREE.Mesh(new THREE.SphereGeometry(.105,14,12),skin);palm.position.set(0,-.03,0);hand.add(palm);
+ return hand;
+}
+const leftArm=makeArm(-1),rightArm=makeArm(1);
+function makeLeg(side){
+ const foot=new THREE.Group();foot.position.set(side*.14,0,0);root.add(foot);
+ capsule(foot,.115,.58,shorts,0,.43,0);
+ const shoe=new THREE.Mesh(new THREE.BoxGeometry(.25,.13,.42),shoes);shoe.position.set(0,.09,-.07);shoe.castShadow=true;foot.add(shoe);
+ return foot;
+}
+const leftLeg=makeLeg(-1),rightLeg=makeLeg(1);
+const ball=new THREE.Mesh(new THREE.SphereGeometry(.16,24,18),orange);ball.castShadow=true;scene.add(ball);
 for(let i=0;i<3;i++){const seam=new THREE.Mesh(new THREE.TorusGeometry(.16,.008,6,32),mat(0x27170e));seam.rotation.set(i*.9,i*1.1,0);ball.add(seam)}
 const rig={root,hips,torso,ball,leftArm,rightArm,leftLeg,rightLeg};
-let controller=null,presets=null,move={x:0,y:0},keys={},score=0,shotCharge=0,charging=false,ballFlight=null,ballHeld=true,elapsed=0,scoredCooldown=0;
+let controller=null,dribbleController=null,presets=null,move={x:0,y:0},keys={},score=0,shotCharge=0,charging=false,ballFlight=null,ballHeld=true,elapsed=0,scoredCooldown=0,currentSpeed=0;
 const speed=4.6;root.position.set(0,0,5.5);root.rotation.y=Math.PI;
 function message(s){status.textContent=s}
-fetch("./src/animation-presets.json").then(r=>{if(!r.ok)throw Error("Animation data unavailable");return r.json()}).then(data=>{presets=data;controller=new DribbleAnimationController({rig,onImpulse:imp=>{root.position.x+=imp.x*.06;root.position.z+=imp.z*.06}});play("idle_dribble_right",true);message("Ready. Get to the hoop and score!")}).catch(e=>{console.error(e);message("Could not load animation presets.")});
+fetch("./src/animation-presets.json").then(r=>{if(!r.ok)throw Error("Animation data unavailable");return r.json()}).then(data=>{presets=data;controller=new DribbleAnimationController({rig,onImpulse:imp=>{root.position.x+=imp.x*.06;root.position.z+=imp.z*.06}});play("t_pose_bind",false);dribbleController=new DribbleBallController(ball,root);message("New player rig loaded.");message("Ready. Get to the hoop and score!")}).catch(e=>{console.error(e);message("Could not load animation presets.")});
 function play(name,loop=false){if(controller&&presets?.animations?.[name])controller.play(presets.animations[name],{loop})}
 const animButtons={cross:["moving_crossover_right_to_left",false],spin:["spin_move_right",false],step:["moving_step_back_right",false],layup:["finger_roll_layup_right",false]};
 $("cross").onclick=()=>{play(animButtons.cross[0]);message("Crossover")};$("spin").onclick=()=>{play("spin_move_right");root.rotation.y+=Math.PI*.75;message("Spin move")};$("step").onclick=()=>{play("moving_step_back_right");root.position.z+=.7;message("Step back")};
@@ -69,8 +89,8 @@ $("layup").onclick=()=>{if(!ballFlight){play("finger_roll_layup_right");shoot(tr
 function startShot(){if(ballFlight)return;charging=true;shotCharge=0;message("Charging shot…")}
 function releaseShot(){if(!charging)return;charging=false;const quality=shotCharge;shotCharge=0;$("meterfill").style.width="0%";shoot(false,quality)}
 $("shoot").addEventListener("pointerdown",e=>{e.preventDefault();startShot()});$("shoot").addEventListener("pointerup",e=>{e.preventDefault();releaseShot()});$("shoot").addEventListener("pointercancel",releaseShot);$("shoot").addEventListener("lostpointercapture",()=>{if(charging)releaseShot()});
-function shoot(layup=false,quality=.72){if(ballFlight)return;ballHeld=false;play(layup?"finger_roll_layup_right":"jump_shot_right");const start=new THREE.Vector3(root.position.x,1.55,root.position.z-.4);ball.position.copy(start);const target=new THREE.Vector3(0,3.08,-8.35);const distance=start.distanceTo(target);const t=layup?.8:Math.max(.95,Math.min(1.45,distance/10));const g=9.8;const velocity=new THREE.Vector3((target.x-start.x)/t,(target.y-start.y+.5*g*t*t)/t,(target.z-start.z)/t);if(!layup)velocity.y+=Math.max(-.5,Math.min(.7,(quality-.72)*1.8));ballFlight={velocity,elapsed:0,scored:false};message(layup?"Layup attempt!":"Shot in the air!")}
-function updateBall(dt){if(!ballFlight){if(ballHeld){ball.position.set(root.position.x+.43,1.02+Math.abs(Math.sin(elapsed*8))*.13,root.position.z-.38);ball.rotation.x+=dt*2.5}return}ballFlight.elapsed+=dt;ballFlight.velocity.y-=9.8*dt;ball.position.addScaledVector(ballFlight.velocity,dt);ball.rotation.x+=dt*7;
+function shoot(layup=false,quality=.72){if(ballFlight)return;ballHeld=false;play(layup?"finger_roll_layup_right":"jump_shot_right");root.updateWorldMatrix(true,false);const start=ball.position.clone();const target=new THREE.Vector3(0,3.08,-8.35);const distance=start.distanceTo(target);const t=layup?.8:Math.max(.95,Math.min(1.45,distance/10));const g=9.8;const velocity=new THREE.Vector3((target.x-start.x)/t,(target.y-start.y+.5*g*t*t)/t,(target.z-start.z)/t);if(!layup)velocity.y+=Math.max(-.5,Math.min(.7,(quality-.72)*1.8));ballFlight={velocity,elapsed:0,scored:false};message(layup?"Layup attempt!":"Shot in the air!")}
+function updateBall(dt){if(!ballFlight){if(ballHeld&&dribbleController){dribbleController.update(dt,"right",currentSpeed,charging||!ballHeld)}return}ballFlight.elapsed+=dt;ballFlight.velocity.y-=9.8*dt;ball.position.addScaledVector(ballFlight.velocity,dt);ball.rotation.x+=dt*7;
 const p=ball.position;if(!ballFlight.scored&&Math.abs(p.x)<.43&&p.y<3.12&&p.y>2.75&&Math.abs(p.z+8.38)<.35&&ballFlight.velocity.y<0){ballFlight.scored=true;score+=2;$("score").textContent=score+" PTS";message("BUCKET! +2");scoredCooldown=1.1}
 if(p.y<.18||ballFlight.elapsed>3){ballFlight=null;ballHeld=true;ball.position.set(root.position.x+.43,1,root.position.z-.38);if(scoredCooldown<=0)message("Get open and shoot again.");}}
 function inputMove(){let x=move.x,y=move.y;if(keys.KeyA||keys.ArrowLeft)x-=1;if(keys.KeyD||keys.ArrowRight)x+=1;if(keys.KeyW||keys.ArrowUp)y+=1;if(keys.KeyS||keys.ArrowDown)y-=1;const len=Math.hypot(x,y);if(len>1){x/=len;y/=len}return{x,y}}
@@ -82,9 +102,9 @@ stick.addEventListener("pointermove",e=>{if(e.pointerId!==pointer)return;const d
 function endStick(e){if(e.pointerId!==pointer)return;pointer=null;move={x:0,y:0};nub.style.transform=""}
 stick.addEventListener("pointerup",endStick);stick.addEventListener("pointercancel",endStick);
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed+=dt;if(controller)controller.update(dt);if(charging){shotCharge=Math.min(1,shotCharge+dt*.72);$("meterfill").style.width=(shotCharge*100)+"%"}if(scoredCooldown>0)scoredCooldown-=dt;
-const v=inputMove();if(Math.hypot(v.x,v.y)>.08&&!ballFlight){const dir=new THREE.Vector3(v.x,0,-v.y);root.position.addScaledVector(dir,speed*dt);root.rotation.y=Math.atan2(-dir.x,-dir.z);if(controller&&Math.random()<.08)play("sprint_dribble_right",true)}else if(controller&&!charging&&!ballFlight&&Math.random()<.018)play("idle_dribble_right",true);
+const v=inputMove();currentSpeed=Math.hypot(v.x,v.y)>.08&&!ballFlight?speed*Math.min(1,Math.hypot(v.x,v.y)):0;if(currentSpeed>.08){const dir=new THREE.Vector3(v.x,0,-v.y);root.position.addScaledVector(dir,speed*dt);root.rotation.y=Math.atan2(-dir.x,-dir.z);if(controller&&Math.random()<.08)play("sprint_dribble_right",true)}else if(controller&&!charging&&!ballFlight&&controller.current?.name!=="t_pose_bind"&&Math.random()<.018)play("idle_dribble_right",true);
 root.position.x=THREE.MathUtils.clamp(root.position.x,-8.2,8.2);root.position.z=THREE.MathUtils.clamp(root.position.z,-10.2,10.2);
-updateBall(dt);const target=new THREE.Vector3(root.position.x*.25,2.7,root.position.z+3.2);camera.position.lerp(new THREE.Vector3(root.position.x,5.4,root.position.z+9.5),1-Math.pow(.001,dt));camera.lookAt(target);renderer.render(scene,camera)}
+root.updateWorldMatrix(true,false);updateBall(dt);const target=new THREE.Vector3(root.position.x*.25,2.7,root.position.z+3.2);camera.position.lerp(new THREE.Vector3(root.position.x,5.4,root.position.z+9.5),1-Math.pow(.001,dt));camera.lookAt(target);renderer.render(scene,camera)}
 const clock=new THREE.Clock();camera.position.set(0,5.4,14.5);animate();
 addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script>
