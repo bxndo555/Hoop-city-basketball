@@ -78,17 +78,19 @@ for(const side of [-1,1]){const eyeWhite=new THREE.Mesh(new THREE.SphereGeometry
 // Tattoo ink on chest, shoulders, arms, forearms and hands.
 for(const side of [-1,1]){tattooPatch(torso,side*.16,.61,.184,.78,side*.15);tattooPatch(torso,side*.23,.37,.17,.62,-side*.2);}
 function makeArm(side){
- const arm=new THREE.Group();arm.position.set(side*.34,1.35,0);root.add(arm);
- const upper=capsule(arm,.105,.43,skin,side*.16,-.25,0);upper.rotation.z=-side*.12;
- const fore=capsule(arm,.085,.38,skin,side*.18,-.62,.005);fore.rotation.z=-side*.08;
- const shoulder=new THREE.Mesh(new THREE.SphereGeometry(.135,16,14),skin);shoulder.position.set(side*.02,-.04,0);arm.add(shoulder);
- const palm=new THREE.Mesh(new THREE.SphereGeometry(.105,16,14),skin);palm.position.set(side*.18,-.86,.01);arm.add(palm);
- for(let i=0;i<4;i++){const finger=capsule(arm,.022,.095,skin,side*(.11+i*.045),-1.00,.035);finger.rotation.z=-side*.08;}
- const thumb=capsule(arm,.025,.075,skin,side*.07,-.91,.08);thumb.rotation.z=side*.7;
- tattooPatch(arm,side*.16,-.22,.087,.85,side*.1);tattooPatch(arm,side*.18,-.58,.078,.72,-side*.12);tattooPatch(arm,side*.18,-.88,.085,.48,0);
- return arm;
+ const upper=capsule(root,.105,.5,skin,0,0,0),fore=capsule(root,.085,.5,skin,0,0,0);
+ const shoulder=new THREE.Mesh(new THREE.SphereGeometry(.135,20,16),skin);shoulder.castShadow=true;root.add(shoulder);
+ const hand=new THREE.Group();root.add(hand);
+ const palm=new THREE.Mesh(new THREE.SphereGeometry(.105,18,14),skin);palm.scale.set(.9,1.15,.62);hand.add(palm);
+ for(let i=0;i<4;i++){const finger=capsule(hand,.022,.105,skin,(i-1.5)*.045,-.115,.012);finger.rotation.z=(i-1.5)*-.07;}
+ const thumb=capsule(hand,.025,.09,skin,side*.105,-.025,.045);thumb.rotation.z=side*.72;
+ tattooPatch(hand,0,.01,.065,.42,0);
+ return {upper,fore,shoulder,hand,side};
 }
 const leftArm=makeArm(-1),rightArm=makeArm(1);
+const leftHand=leftArm.hand,rightHand=rightArm.hand;
+function placeSegment(mesh,a,b){const d=new THREE.Vector3().subVectors(b,a);mesh.position.copy(a).add(b).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize());mesh.scale.y=Math.max(.01,d.length());}
+function updateArm(arm){const s=new THREE.Vector3(arm.side*.34,1.35,0),w=arm.hand.position.clone(),e=s.clone().lerp(w,.52);e.x+=arm.side*.055;e.y-=.025;arm.shoulder.position.copy(s);placeSegment(arm.upper,s,e);placeSegment(arm.fore,e,w);}
 function makeLeg(side){
  const leg=new THREE.Group();leg.position.set(side*.16,0,0);root.add(leg);
  // Full-length fitted leg sleeves on both legs.
@@ -101,10 +103,10 @@ function makeLeg(side){
  return leg;
 }
 const leftLeg=makeLeg(-1),rightLeg=makeLeg(1);
-const rig={root,hips,torso,ball:null,leftArm,rightArm,leftLeg,rightLeg};
+const rig={root,hips,torso,ball:null,leftArm:leftArm.hand,rightArm:rightArm.hand,leftHand,rightHand,leftLeg,rightLeg};
 const ball=new THREE.Mesh(new THREE.SphereGeometry(.16,24,18),orange);ball.castShadow=true;scene.add(ball);rig.ball=ball;
 for(let i=0;i<3;i++){const seam=new THREE.Mesh(new THREE.TorusGeometry(.16,.008,6,32),mat(0x27170e));seam.rotation.set(i*.9,i*1.1,0);ball.add(seam)}
-const rig={root,hips,torso,ball,leftArm,rightArm,leftLeg,rightLeg};
+
 let controller=null,dribbleController=null,presets=null,move={x:0,y:0},keys={},score=0,shotCharge=0,charging=false,ballFlight=null,ballHeld=true,elapsed=0,scoredCooldown=0,currentSpeed=0,bindPoseTimer=.5;
 const speed=4.6;root.position.set(0,0,5.5);root.rotation.y=Math.PI;
 function message(s){status.textContent=s}
@@ -127,7 +129,7 @@ stick.addEventListener("pointermove",e=>{if(e.pointerId!==pointer)return;const d
 function endStick(e){if(e.pointerId!==pointer)return;pointer=null;move={x:0,y:0};nub.style.transform=""}
 stick.addEventListener("pointerup",endStick);stick.addEventListener("pointercancel",endStick);
 
-// Dribble move buttons are wired above; no second joystick is used.\nfunction animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed+=dt;if(controller)controller.update(dt);if(charging){shotCharge=Math.min(1,shotCharge+dt*.72);$("meterfill").style.width=(shotCharge*100)+"%";$("shotMeter").style.display="block";const headPos=new THREE.Vector3(root.position.x,2.65,root.position.z);headPos.project(camera);$("shotMeter").style.left=((headPos.x*.5+.5)*innerWidth)+"px";$("shotMeter").style.top=((-headPos.y*.5+.5)*innerHeight-18)+"px";$("shotQuality").textContent=Math.abs(shotCharge-.78)<=.055?"EXCELLENT":""}else{$("shotMeter").style.display="none"}if(scoredCooldown>0)scoredCooldown-=dt;
+// Dribble move buttons are wired above; no second joystick is used.\nfunction animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed+=dt;if(controller)controller.update(dt);updateArm(leftArm);updateArm(rightArm);if(charging){shotCharge=Math.min(1,shotCharge+dt*.72);$("meterfill").style.width=(shotCharge*100)+"%";$("shotMeter").style.display="block";const headPos=new THREE.Vector3(root.position.x,2.65,root.position.z);headPos.project(camera);$("shotMeter").style.left=((headPos.x*.5+.5)*innerWidth)+"px";$("shotMeter").style.top=((-headPos.y*.5+.5)*innerHeight-18)+"px";$("shotQuality").textContent=Math.abs(shotCharge-.78)<=.055?"EXCELLENT":""}else{$("shotMeter").style.display="none"}if(scoredCooldown>0)scoredCooldown-=dt;
 const v=inputMove();currentSpeed=Math.hypot(v.x,v.y)>.08&&!ballFlight?speed*Math.min(1,Math.hypot(v.x,v.y)):0;if(currentSpeed>.08){const dir=new THREE.Vector3(v.x,0,-v.y);root.position.addScaledVector(dir,speed*dt);root.rotation.y=Math.atan2(-dir.x,-dir.z);if(controller&&Math.random()<.08)play("sprint_dribble_right",true)}if(bindPoseTimer>0){bindPoseTimer-=dt;if(bindPoseTimer<=0)play("idle_dribble_right",true)}
 root.position.x=THREE.MathUtils.clamp(root.position.x,-8.2,8.2);root.position.z=THREE.MathUtils.clamp(root.position.z,-10.2,10.2);
 root.updateWorldMatrix(true,false);updateBall(dt);const target=new THREE.Vector3(root.position.x*.25,2.7,root.position.z+3.2);camera.position.lerp(new THREE.Vector3(root.position.x,5.4,root.position.z+9.5),1-Math.pow(.001,dt));camera.lookAt(target);renderer.render(scene,camera)}
