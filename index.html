@@ -73,8 +73,20 @@ const chest=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),skin);chest.scale.s
 const neck=new THREE.Mesh(new THREE.CylinderGeometry(.075,.095,.15,14),skin);neck.position.y=.91;torso.add(neck);
 const head=new THREE.Mesh(new THREE.SphereGeometry(.205,24,18),skin);head.position.set(0,1.16,0);head.castShadow=true;torso.add(head);
 const hair=new THREE.Mesh(new THREE.SphereGeometry(.21,20,14,0,Math.PI*2,0,Math.PI*.48),mat(0x171717));hair.position.set(0,1.22,0);torso.add(hair);
-// Oversized 2K-inspired googly eyes, looking toward the basket.
-for(const side of [-1,1]){const eyeWhite=new THREE.Mesh(new THREE.SphereGeometry(.075,18,14),mat(0xffffff,.35));eyeWhite.position.set(side*.082,1.17,.174);torso.add(eyeWhite);const pupil=new THREE.Mesh(new THREE.SphereGeometry(.033,14,12),mat(0x111111,.25));pupil.position.set(side*.082+.012,1.17,.236);torso.add(pupil);}
+// Subtle, low-profile facial features; no oversized cartoon eyes.
+const eyeMat=mat(0x241a16,.55), browMat=mat(0x211713,.9);
+for(const side of [-1,1]){
+ const eye=new THREE.Mesh(new THREE.SphereGeometry(.018,12,10),eyeMat);
+ eye.scale.set(1.25,.72,.55);eye.position.set(side*.071,1.175,.194);torso.add(eye);
+ const brow=new THREE.Mesh(new THREE.CapsuleGeometry(.009,.055,3,8),browMat);
+ brow.rotation.z=side*-.12;brow.position.set(side*.073,1.205,.188);torso.add(brow);
+ const ear=new THREE.Mesh(new THREE.SphereGeometry(.038,12,10),skin);
+ ear.scale.set(.55,1,.6);ear.position.set(side*.198,1.145,0);torso.add(ear);
+}
+const nose=new THREE.Mesh(new THREE.SphereGeometry(.026,12,10),skin);
+nose.scale.set(.75,1.25,.8);nose.position.set(0,1.145,.199);torso.add(nose);
+const mouth=new THREE.Mesh(new THREE.BoxGeometry(.055,.007,.006),mat(0x39201b));
+mouth.position.set(0,1.105,.192);torso.add(mouth);
 // Tattoo ink on chest, shoulders, arms, forearms and hands.
 for(const side of [-1,1]){tattooPatch(torso,side*.16,.61,.184,.78,side*.15);tattooPatch(torso,side*.23,.37,.17,.62,-side*.2);}
 function makeArm(side){
